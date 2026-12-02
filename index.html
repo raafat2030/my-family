@@ -3,34 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سجل عائلتي 🏡</title>
+    <title>ملاحظاتي 📝</title>
     <style>
         * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; margin: 0; padding: 0; }
-        body { background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 50%, #A1C4FD 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 15px; }
+        body {
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            transition: background 0.3s ease, background-color 0.3s ease;
+        }
+        body.theme-sky {
+            background: linear-gradient(135deg, #d9ecff 0%, #eef6ff 100%);
+        }
+        body.theme-mint {
+            background: linear-gradient(135deg, #d8f3dc 0%, #edfbf2 100%);
+        }
+        body.theme-lavender {
+            background: linear-gradient(135deg, #e7e1ff 0%, #f5f2ff 100%);
+        }
+        body.theme-sand {
+            background: linear-gradient(135deg, #f6ead8 0%, #fbf5ec 100%);
+        }
+        body.theme-slate {
+            background: linear-gradient(135deg, #dfe6ed 0%, #f0f4f8 100%);
+        }
+        body.theme-dots {
+            background-color: #eef3f8;
+            background-image: radial-gradient(#9fb3c8 1.3px, transparent 1.3px);
+            background-size: 20px 20px;
+        }
+        body.theme-grid {
+            background-color: #f4f6f9;
+            background-image:
+                linear-gradient(to right, rgba(120, 144, 156, 0.16) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(120, 144, 156, 0.16) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        body.theme-waves {
+            background-color: #e8f1f5;
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(79, 125, 149, 0.08),
+                rgba(79, 125, 149, 0.08) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+        }
+
         .container { background: #ffffff; width: 100%; max-width: 500px; border-radius: 25px; padding: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.12); }
         #login-screen { text-align: center; padding: 15px 0; }
-        .cute-icon { font-size: 56px; margin-bottom: 10px; }
-        h1 { color: #FF6B6B; margin-bottom: 10px; font-size: 26px; }
+        .cute-icon { font-size: 54px; margin-bottom: 10px; }
+        h1 { color: #2b5876; margin-bottom: 10px; font-size: 26px; }
         p.subtitle { color: #555; margin-bottom: 18px; font-size: 16px; font-weight: bold; }
-        input[type="password"], input[type="text"], input[type="number"] { width: 100%; padding: 12px 15px; border: 2px solid #ffd6d6; border-radius: 15px; font-size: 16px; outline: none; margin-bottom: 15px; text-align: center; }
-        input:focus { border-color: #FF6B6B; }
-        button { background: linear-gradient(45deg, #FF6B6B, #FF8E53); color: #fff; border: none; padding: 12px 22px; border-radius: 15px; font-size: 15px; font-weight: bold; cursor: pointer; }
+        input[type="password"], input[type="text"], input[type="number"] { width: 100%; padding: 12px 15px; border: 2px solid #d6e4f0; border-radius: 15px; font-size: 16px; outline: none; margin-bottom: 15px; text-align: center; }
+        input:focus { border-color: #3b82f6; }
+        button { background: linear-gradient(45deg, #3b82f6, #2563eb); color: #fff; border: none; padding: 12px 22px; border-radius: 15px; font-size: 15px; font-weight: bold; cursor: pointer; }
         #main-screen { display: none; }
-        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed #ffd6d6; padding-bottom: 14px; margin-bottom: 18px; gap: 8px; flex-wrap: wrap; }
-        .header h2 { color: #2b9eb3; font-size: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed #dbeafe; padding-bottom: 14px; margin-bottom: 18px; gap: 8px; flex-wrap: wrap; }
+        .header h2 { color: #1e3a8a; font-size: 20px; }
         .header-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+        .btn-theme { background: #0ea5e9; padding: 8px 11px; font-size: 13px; }
         .btn-pin { background: #6c5ce7; padding: 8px 11px; font-size: 13px; }
         .btn-calc { background: #2b9eb3; padding: 8px 11px; font-size: 13px; }
         .btn-logout { background: #e63946; padding: 8px 11px; font-size: 13px; }
         .section { background: #f8f9fa; padding: 15px; border-radius: 20px; margin-bottom: 18px; border: 2px solid #e9ecef; }
-        .section-title { color: #222; font-size: 17px; font-weight: bold; margin-bottom: 12px; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+        .section-title { color: #222; font-size: 17px; font-weight: bold; }
+        .btn-clear-all { background: #d90429; padding: 6px 11px; font-size: 12px; border-radius: 10px; }
         .input-group { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
         .input-group input { margin-bottom: 0; text-align: right; flex: 1 1 120px; }
         .btn-add { background: #2a9d8f; padding: 10px 16px; }
         ul { list-style: none; }
         li { background: #fff; padding: 10px 14px; border-radius: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid #eee; }
-        .btn-delete { background: #FF6B6B; padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-        .total-box { background: #FFE66D; color: #222; padding: 12px; border-radius: 15px; text-align: center; font-weight: bold; font-size: 17px; margin-top: 10px; border: 2px dashed #e0b200; }
+        .btn-delete { background: #ef4444; padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+        .total-box { background: #fef08a; color: #222; padding: 12px; border-radius: 15px; text-align: center; font-weight: bold; font-size: 17px; margin-top: 10px; border: 2px dashed #eab308; }
         .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); justify-content: center; align-items: center; z-index: 999; padding: 15px; }
         .calc-box { background: #fff; padding: 20px; border-radius: 22px; width: 290px; }
         #calc-display { width: 100%; height: 46px; font-size: 22px; padding: 8px 12px; border-radius: 12px; background: #f1f3f5; border: 1px solid #ddd; margin-bottom: 12px; text-align: left; direction: ltr; }
@@ -40,21 +89,36 @@
         .calc-btn.eq { background: #06d6a0; color: #fff; grid-column: span 2; }
         .calc-btn.cl { background: #ef476f; color: #fff; grid-column: span 2; }
         .close-calc { width: 100%; margin-top: 12px; background: #6c757d; }
-        .pin-box { background: #fff; padding: 22px; border-radius: 22px; width: 100%; max-width: 340px; text-align: center; }
-        .pin-box h3 { color: #6c5ce7; margin-bottom: 8px; font-size: 19px; }
-        .pin-box p { color: #555; font-size: 13px; margin-bottom: 14px; }
-        .pin-actions { display: flex; gap: 8px; justify-content: center; margin-top: 6px; }
-        .btn-save-pin { background: #2a9d8f; padding: 10px 16px; }
+        .dialog-box { background: #fff; padding: 22px; border-radius: 22px; width: 100%; max-width: 360px; text-align: center; }
+        .dialog-box h3 { color: #1e3a8a; margin-bottom: 8px; font-size: 19px; }
+        .dialog-box p { color: #555; font-size: 14px; margin-bottom: 16px; line-height: 1.5; }
+        .dialog-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .btn-save-pin { background: #2a9d8f; padding: 10px 16px; font-size: 14px; }
         .btn-reset-pin { background: #f4a261; padding: 10px 14px; font-size: 13px; }
-        .btn-cancel-pin { background: #6c757d; padding: 10px 14px; font-size: 13px; }
+        .btn-cancel { background: #6c757d; padding: 10px 16px; font-size: 14px; }
+        .btn-confirm-danger { background: #d90429; padding: 10px 16px; font-size: 14px; }
         .pin-status { margin-top: 10px; font-size: 13px; font-weight: bold; min-height: 18px; }
+        .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+        .theme-option {
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #1f2937;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+        }
+        .theme-option.active {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <div id="login-screen">
-            <div class="cute-icon">🏡✨</div>
-            <h1>أهلاً بالعائلة الحلوة!</h1>
+            <div class="cute-icon">📝✨</div>
+            <h1>ملاحظاتي</h1>
             <p class="subtitle">أدخل كلمة السر</p>
             <input type="password" id="pin-input" placeholder="••••" maxlength="12" autocomplete="off">
             <br>
@@ -64,8 +128,9 @@
 
         <div id="main-screen">
             <div class="header">
-                <h2>سجل عائلتي 💖</h2>
+                <h2>ملاحظاتي 📝</h2>
                 <div class="header-btns">
+                    <button type="button" class="btn-theme" onclick="toggleThemeModal()">🎨 خلفية</button>
                     <button type="button" class="btn-pin" onclick="togglePinModal()">🔑 كلمة السر</button>
                     <button type="button" class="btn-calc" onclick="toggleCalc()">🧮 حاسبة</button>
                     <button type="button" class="btn-logout" onclick="handleLogout()">مغادرة 🚪</button>
@@ -73,18 +138,24 @@
             </div>
 
             <div class="section">
-                <div class="section-title">📝 قائمة المهام اليومية</div>
+                <div class="section-header">
+                    <div class="section-title">📌 قائمة المهام اليومية</div>
+                    <button type="button" class="btn-clear-all" onclick="openConfirmAll('tasks')">حذف الكل 🧹</button>
+                </div>
                 <div class="input-group">
-                    <input type="text" id="task-input" placeholder="شو بدنا نعمل اليوم؟...">
+                    <input type="text" id="task-input" placeholder="اكتب ملاحظة أو مهمة...">
                     <button type="button" class="btn-add" onclick="handleAddTask()">إضافة ➕</button>
                 </div>
                 <ul id="task-list"></ul>
             </div>
 
             <div class="section" style="border-color: #cde7ff; background: #f3f9ff;">
-                <div class="section-title">🛒 قائمة المشتريات</div>
+                <div class="section-header">
+                    <div class="section-title">🛒 قائمة المشتريات</div>
+                    <button type="button" class="btn-clear-all" onclick="openConfirmAll('shopping')">حذف الكل 🧹</button>
+                </div>
                 <div class="input-group">
-                    <input type="text" id="item-name" placeholder="الغرض (مثلاً: خبز)">
+                    <input type="text" id="item-name" placeholder="الغرض (مثلاً: دفتر)">
                     <input type="number" id="item-price" placeholder="السعر">
                     <button type="button" class="btn-add" onclick="handleAddItem()">إضافة ➕</button>
                 </div>
@@ -94,15 +165,45 @@
         </div>
     </div>
 
+    <div id="theme-modal" class="modal-overlay">
+        <div class="dialog-box">
+            <h3>🎨 اختر شكل الخلفية</h3>
+            <p>اختار اللون أو النمط اللي يعجبك وينحفظ تلقائياً على جهازك</p>
+            <div class="theme-grid">
+                <button type="button" class="theme-option" data-theme="default" style="background: linear-gradient(135deg, #e0eafc, #cfdef3);" onclick="applyTheme('default')">أزرق هادئ</button>
+                <button type="button" class="theme-option" data-theme="sky" style="background: linear-gradient(135deg, #d9ecff, #eef6ff);" onclick="applyTheme('sky')">سماوي ناعم</button>
+                <button type="button" class="theme-option" data-theme="mint" style="background: linear-gradient(135deg, #d8f3dc, #edfbf2);" onclick="applyTheme('mint')">أخضر نعناعي</button>
+                <button type="button" class="theme-option" data-theme="lavender" style="background: linear-gradient(135deg, #e7e1ff, #f5f2ff);" onclick="applyTheme('lavender')">بنفسجي خفيف</button>
+                <button type="button" class="theme-option" data-theme="sand" style="background: linear-gradient(135deg, #f6ead8, #fbf5ec);" onclick="applyTheme('sand')">رملي دافئ</button>
+                <button type="button" class="theme-option" data-theme="slate" style="background: linear-gradient(135deg, #dfe6ed, #f0f4f8);" onclick="applyTheme('slate')">رمادي أنيق</button>
+                <button type="button" class="theme-option" data-theme="dots" style="background: #eef3f8;" onclick="applyTheme('dots')">شكل نقاط ••</button>
+                <button type="button" class="theme-option" data-theme="grid" style="background: #f4f6f9;" onclick="applyTheme('grid')">شكل مربعات #</button>
+                <button type="button" class="theme-option" data-theme="waves" style="background: #e8f1f5; grid-column: span 2;" onclick="applyTheme('waves')">شكل خطوط مائلة ///</button>
+            </div>
+            <button type="button" class="btn-cancel" style="width: 100%;" onclick="toggleThemeModal()">إغلاق</button>
+        </div>
+    </div>
+
+    <div id="confirm-modal" class="modal-overlay">
+        <div class="dialog-box">
+            <h3 style="color: #d90429;">هل أنت متأكد؟ ⚠️</h3>
+            <p id="confirm-text">هل أنت متأكد أنك تريد إتمام عملية الحذف؟</p>
+            <div class="dialog-actions">
+                <button type="button" class="btn-confirm-danger" onclick="confirmDeleteAction()">نعم، احذف 🗑️</button>
+                <button type="button" class="btn-cancel" onclick="closeConfirmModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
     <div id="pin-modal" class="modal-overlay">
-        <div class="pin-box">
+        <div class="dialog-box">
             <h3>🔑 تغيير كلمة السر لهذا الجهاز</h3>
             <p>تُحفظ على متصفح هذا الجهاز فقط (الافتراضية: 2222)</p>
             <input type="password" id="new-pin-input" placeholder="كلمة السر الجديدة" maxlength="12" autocomplete="off">
-            <div class="pin-actions">
+            <div class="dialog-actions">
                 <button type="button" class="btn-save-pin" onclick="saveNewPin()">حفظ ✅</button>
                 <button type="button" class="btn-reset-pin" onclick="resetDefaultPin()">استعادة 2222</button>
-                <button type="button" class="btn-cancel-pin" onclick="togglePinModal()">إلغاء</button>
+                <button type="button" class="btn-cancel" onclick="togglePinModal()">إلغاء</button>
             </div>
             <div id="pin-status" class="pin-status"></div>
         </div>
@@ -138,7 +239,40 @@
         var STORAGE_TASKS_KEY = 'my_family_tasks_v1';
         var STORAGE_SHOPPING_KEY = 'my_family_shopping_v1';
         var STORAGE_PIN_KEY = 'my_family_custom_pin_v1';
+        var STORAGE_THEME_KEY = 'my_family_theme_v1';
         var DEFAULT_PIN = '2222';
+        var pendingDelete = null;
+
+        var ALLOWED_THEMES = ['default', 'sky', 'mint', 'lavender', 'sand', 'slate', 'dots', 'grid', 'waves'];
+
+        function applyTheme(themeName) {
+            var chosen = (ALLOWED_THEMES.indexOf(themeName) !== -1) ? themeName : 'default';
+            document.body.className = (chosen === 'default') ? '' : ('theme-' + chosen);
+            try { localStorage.setItem(STORAGE_THEME_KEY, chosen); } catch (e) {}
+
+            var btns = document.querySelectorAll('.theme-option');
+            for (var i = 0; i < btns.length; i++) {
+                if (btns[i].getAttribute('data-theme') === chosen) {
+                    btns[i].classList.add('active');
+                } else {
+                    btns[i].classList.remove('active');
+                }
+            }
+        }
+
+        function loadSavedTheme() {
+            try {
+                var saved = localStorage.getItem(STORAGE_THEME_KEY);
+                applyTheme(saved || 'default');
+            } catch (e) {
+                applyTheme('default');
+            }
+        }
+
+        function toggleThemeModal() {
+            var modal = document.getElementById('theme-modal');
+            modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
+        }
 
         function loadStorageArray(key) {
             try {
@@ -191,6 +325,59 @@
             document.getElementById('login-screen').style.display = 'block';
         }
 
+        function openConfirmSingle(type, idx) {
+            pendingDelete = { mode: 'single', type: type, index: idx };
+            var textEl = document.getElementById('confirm-text');
+            if (type === 'task') {
+                textEl.textContent = 'هل أنت متأكد أنك تريد حذف هذه الملاحظة؟';
+            } else if (type === 'shopping') {
+                textEl.textContent = 'هل أنت متأكد أنك تريد حذف هذا الغرض من المشتريات؟';
+            }
+            document.getElementById('confirm-modal').style.display = 'flex';
+        }
+
+        function openConfirmAll(type) {
+            pendingDelete = { mode: 'all', type: type };
+            var textEl = document.getElementById('confirm-text');
+            if (type === 'tasks') {
+                textEl.textContent = 'هل أنت متأكد أنك تريد حذف جميع الملاحظات؟';
+            } else if (type === 'shopping') {
+                textEl.textContent = 'هل أنت متأكد أنك تريد حذف جميع المشتريات وتصفير المجموع؟';
+            }
+            document.getElementById('confirm-modal').style.display = 'flex';
+        }
+
+        function closeConfirmModal() {
+            pendingDelete = null;
+            document.getElementById('confirm-modal').style.display = 'none';
+        }
+
+        function confirmDeleteAction() {
+            if (!pendingDelete) return;
+            if (pendingDelete.mode === 'single') {
+                if (pendingDelete.type === 'task') {
+                    tasksData.splice(pendingDelete.index, 1);
+                    saveStorageArray(STORAGE_TASKS_KEY, tasksData);
+                    renderTasks();
+                } else if (pendingDelete.type === 'shopping') {
+                    shoppingData.splice(pendingDelete.index, 1);
+                    saveStorageArray(STORAGE_SHOPPING_KEY, shoppingData);
+                    renderShopping();
+                }
+            } else if (pendingDelete.mode === 'all') {
+                if (pendingDelete.type === 'tasks') {
+                    tasksData = [];
+                    saveStorageArray(STORAGE_TASKS_KEY, tasksData);
+                    renderTasks();
+                } else if (pendingDelete.type === 'shopping') {
+                    shoppingData = [];
+                    saveStorageArray(STORAGE_SHOPPING_KEY, shoppingData);
+                    renderShopping();
+                }
+            }
+            closeConfirmModal();
+        }
+
         function togglePinModal() {
             var modal = document.getElementById('pin-modal');
             var statusEl = document.getElementById('pin-status');
@@ -241,12 +428,6 @@
             renderTasks();
         }
 
-        function handleDeleteTask(idx) {
-            tasksData.splice(idx, 1);
-            saveStorageArray(STORAGE_TASKS_KEY, tasksData);
-            renderTasks();
-        }
-
         function renderTasks() {
             var ul = document.getElementById('task-list');
             ul.innerHTML = '';
@@ -259,7 +440,9 @@
                 btn.className = 'btn-delete';
                 btn.textContent = 'حذف 🗑️';
                 btn.setAttribute('data-index', i);
-                btn.onclick = function() { handleDeleteTask(parseInt(this.getAttribute('data-index'), 10)); };
+                btn.onclick = function() {
+                    openConfirmSingle('task', parseInt(this.getAttribute('data-index'), 10));
+                };
                 li.appendChild(span);
                 li.appendChild(btn);
                 ul.appendChild(li);
@@ -280,12 +463,6 @@
             renderShopping();
         }
 
-        function handleDeleteItem(idx) {
-            shoppingData.splice(idx, 1);
-            saveStorageArray(STORAGE_SHOPPING_KEY, shoppingData);
-            renderShopping();
-        }
-
         function renderShopping() {
             var ul = document.getElementById('shopping-list');
             var totalEl = document.getElementById('total-price');
@@ -302,7 +479,9 @@
                 btn.className = 'btn-delete';
                 btn.textContent = 'حذف 🗑️';
                 btn.setAttribute('data-index', i);
-                btn.onclick = function() { handleDeleteItem(parseInt(this.getAttribute('data-index'), 10)); };
+                btn.onclick = function() {
+                    openConfirmSingle('shopping', parseInt(this.getAttribute('data-index'), 10));
+                };
                 li.appendChild(span);
                 li.appendChild(btn);
                 ul.appendChild(li);
@@ -336,6 +515,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
+            loadSavedTheme();
             var pinInput = document.getElementById('pin-input');
             var loginBtn = document.getElementById('login-btn');
             var newPinInput = document.getElementById('new-pin-input');
