@@ -1,402 +1,131 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html id="html-root" lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="1796210170992.jpg">
-    <link rel="apple-touch-icon" href="1796210170992.jpg">
-    <link rel="icon" href="icon.png">
-    <link rel="apple-touch-icon" href="icon.png">
-    <title>ملاحظاتي 📝</title>
+    <title id="page-title">الموقع قيد الصيانة والتطوير 🔧</title>
     <style>
         * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; margin: 0; padding: 0; }
-        body { background: linear-gradient(135deg, #e0eafc, #cfdef3); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 15px; transition: background 0.25s ease, background-color 0.25s ease; }
-        body.bg-mint { background: linear-gradient(135deg, #d8f3dc, #edfbf2); }
-        body.bg-lav { background: linear-gradient(135deg, #e7e1ff, #f5f2ff); }
-        body.bg-sand { background: linear-gradient(135deg, #f6ead8, #fbf5ec); }
-        body.bg-dots { background-color: #eef3f8; background-image: radial-gradient(#9fb3c8 1.3px, transparent 1.3px); background-size: 20px 20px; }
-        body.bg-pop-red { background: linear-gradient(135deg, #ff2a5f, #ff6b8b); }
-        body.bg-pop-orange { background: linear-gradient(135deg, #ff6a00, #ffb703); }
-        body.bg-pop-lime { background: linear-gradient(135deg, #00e676, #aeea00); }
-        body.bg-pop-blue { background: linear-gradient(135deg, #00b0ff, #2979ff); }
-        body.bg-pop-purple { background: linear-gradient(135deg, #aa00ff, #ff007f); }
-        .container { background: #fff; width: 100%; max-width: 500px; border-radius: 25px; padding: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.12); }
-        #login-screen, #main-screen, .modal { display: none; }
-        #login-screen { display: block; text-align: center; padding: 15px 0; }
-        h1 { color: #2b5876; margin-bottom: 10px; font-size: 26px; }
-        .subtitle { color: #555; margin-bottom: 16px; font-weight: bold; }
-        input { width: 100%; padding: 11px 14px; border: 2px solid #d6e4f0; border-radius: 14px; font-size: 15px; outline: none; margin-bottom: 12px; text-align: center; }
-        button { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; }
-        .login-credits { margin-top: 22px; padding-top: 12px; border-top: 1px dashed #e2e8f0; font-size: 11.5px; color: #6b7280; line-height: 1.7; }
-        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed #dbeafe; padding-bottom: 12px; margin-bottom: 16px; gap: 8px; flex-wrap: wrap; }
-        .header h2 { color: #1e3a8a; font-size: 20px; }
-        .btns { display: flex; gap: 6px; flex-wrap: wrap; }
-        .btn-bg { background: #0ea5e9; }
-        .btn-pin { background: #6c5ce7; }
-        .btn-calc { background: #2b9eb3; }
-        .btn-out { background: #e63946; }
-        .section { background: #f8f9fa; padding: 14px; border-radius: 18px; margin-bottom: 16px; border: 2px solid #e9ecef; }
-        .sec-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
-        .sec-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-        .btn-share { background: #0284c7; padding: 6px 10px; font-size: 12px; }
-        .btn-clear { background: #d90429; padding: 6px 10px; font-size: 12px; }
-        .row { display: flex; gap: 8px; margin-bottom: 10px; }
-        .row input { margin-bottom: 0; text-align: right; }
-        .btn-add { background: #2a9d8f; white-space: nowrap; }
-        ul { list-style: none; }
-        li { background: #fff; padding: 9px 12px; border-radius: 10px; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid #eee; }
-        .btn-del { background: #ef4444; padding: 5px 9px; font-size: 12px; }
-        .total { background: #fef08a; padding: 10px; border-radius: 12px; text-align: center; font-weight: bold; margin-top: 8px; }
-        .main-footer { text-align: center; font-size: 11.5px; color: #6b7280; margin-top: 12px; padding-top: 10px; border-top: 1px solid #e5e7eb; line-height: 1.6; }
-        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.55); justify-content: center; align-items: center; z-index: 999; padding: 15px; }
-        .box { background: #fff; padding: 20px; border-radius: 20px; width: 100%; max-width: 340px; text-align: center; }
-        .box h3 { margin-bottom: 10px; color: #1e3a8a; }
-        .box p { margin-bottom: 14px; color: #555; font-size: 14px; }
-        .pin-credits { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cbd5e1; font-size: 12.5px; color: #475569; line-height: 1.65; }
-        .bg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-        .bg-btn { background: #f1f5f9; color: #1e293b; border: 2px solid #cbd5e1; font-size: 13px; }
-        .bg-pop { color: #fff; border-color: rgba(255,255,255,0.6); text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
-        .calc-box { background: #fff; padding: 18px; border-radius: 20px; width: 280px; }
-        #calc-disp { width: 100%; height: 42px; font-size: 20px; margin-bottom: 10px; text-align: left; direction: ltr; }
-        .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; direction: ltr; }
-        .calc-keys button { padding: 12px; background: #e9ecef; color: #222; }
-        .actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-        .btn-gray { background: #6c757d; }
-        .btn-red { background: #d90429; }
-        .btn-green { background: #2a9d8f; }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            width: 100%;
+            max-width: 460px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 24px;
+            padding: 28px 22px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            animation: fadeUp 0.35s ease;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .top-bar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+        .btn-lang {
+            background: #334155;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+        .btn-lang:hover { background: #475569; }
+        .btn-lang:active { transform: scale(0.96); }
+        .gear {
+            font-size: 52px;
+            margin-bottom: 14px;
+            display: inline-block;
+            animation: spinSlow 8s linear infinite;
+        }
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        h1 {
+            font-size: 22px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+        .soon {
+            font-size: 15px;
+            color: #38bdf8;
+            font-weight: bold;
+            margin-bottom: 22px;
+        }
+        .dev {
+            padding-top: 14px;
+            border-top: 1px dashed #334155;
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div id="login-screen">
-            <div style="font-size:48px;margin-bottom:8px;">📝</div>
-            <h1>ملاحظاتي</h1>
-            <p class="subtitle">أدخل كلمة السر</p>
-            <input type="password" id="pin-in" placeholder="••••" maxlength="12" autocomplete="off">
-            <button type="button" onclick="login()">دخول 🚀</button>
-            <p id="pin-err" style="color:#d90429;margin-top:10px;display:none;font-weight:bold;">كلمة السر خطأ!</p>
-            <div class="login-credits">
-                <div>حقوق البرمجة محفوظة للمطور Raafat al jalili</div>
-                <div>للتواصل: +963983577948 • raftlayf@gmail.com</div>
-            </div>
+    <div class="card">
+        <div class="top-bar">
+            <button type="button" id="lang-btn" class="btn-lang" onclick="toggleLang()">🌐 English</button>
         </div>
-
-        <div id="main-screen">
-            <div class="header">
-                <h2>ملاحظاتي 📝</h2>
-                <div class="btns">
-                    <button type="button" class="btn-bg" onclick="openModal('bg-modal')">🎨 خلفية</button>
-                    <button type="button" class="btn-pin" onclick="openModal('pin-modal')">🔑 كلمة السر</button>
-                    <button type="button" class="btn-calc" onclick="openModal('calc-modal')">🧮 حاسبة</button>
-                    <button type="button" class="btn-out" onclick="logout()">مغادرة 🚪</button>
-                </div>
-            </div>
-
-            <div class="section">
-                <div class="sec-top">
-                    <strong>📌 قائمة المهام</strong>
-                    <div class="sec-actions">
-                        <button type="button" class="btn-clear" onclick="askClear('tasks')">حذف الكل 🧹</button>
-                    </div>
-                </div>
-                <div class="row">
-                    <input type="text" id="task-in" placeholder="اكتب ملاحظة أو مهمة...">
-                    <button type="button" class="btn-add" onclick="addTask()">إضافة ➕</button>
-                </div>
-                <ul id="task-ul"></ul>
-            </div>
-
-            <div class="section">
-                <div class="sec-top">
-                    <strong>🛒 قائمة المشتريات</strong>
-                    <div class="sec-actions">
-                        <button type="button" class="btn-share" onclick="shareShoppingAsImage()">📤 مشاركة</button>
-                        <button type="button" class="btn-clear" onclick="askClear('shop')">حذف الكل 🧹</button>
-                    </div>
-                </div>
-                <div class="row">
-                    <input type="text" id="item-name" placeholder="الغرض">
-                    <input type="number" id="item-price" placeholder="السعر">
-                    <button type="button" class="btn-add" onclick="addItem()">إضافة ➕</button>
-                </div>
-                <ul id="shop-ul"></ul>
-                <div class="total">المجموع: <span id="total-val">0</span> S.P 💵</div>
-            </div>
-
-            <div class="main-footer">
-                حقوق البرمجة محفوظة للمطور Raafat al jalili • للتواصل: +963983577948 • raftlayf@gmail.com
-            </div>
-        </div>
-    </div>
-
-    <div id="bg-modal" class="modal">
-        <div class="box">
-            <h3>🎨 اختر شكل الخلفية</h3>
-            <p>ينحفظ اختيارك على هذا الجهاز</p>
-            <div class="bg-grid">
-                <button type="button" class="bg-btn" onclick="setBg('')">أزرق هادئ</button>
-                <button type="button" class="bg-btn" onclick="setBg('bg-mint')">أخضر نعناعي</button>
-                <button type="button" class="bg-btn" onclick="setBg('bg-lav')">بنفسجي خفيف</button>
-                <button type="button" class="bg-btn" onclick="setBg('bg-sand')">رملي دافئ</button>
-                <button type="button" class="bg-btn" onclick="setBg('bg-dots')">شكل نقاط ••</button>
-                <button type="button" class="bg-btn bg-pop" style="background:linear-gradient(135deg,#ff2a5f,#ff6b8b);" onclick="setBg('bg-pop-red')">أحمر فاقع 🔥</button>
-                <button type="button" class="bg-btn bg-pop" style="background:linear-gradient(135deg,#ff6a00,#ffb703);" onclick="setBg('bg-pop-orange')">برتقالي فاقع 🧡</button>
-                <button type="button" class="bg-btn bg-pop" style="background:linear-gradient(135deg,#00e676,#aeea00);color:#111;text-shadow:none;" onclick="setBg('bg-pop-lime')">ليموني فاقع ⚡</button>
-                <button type="button" class="bg-btn bg-pop" style="background:linear-gradient(135deg,#00b0ff,#2979ff);" onclick="setBg('bg-pop-blue')">أزرق كهربائي 💙</button>
-                <button type="button" class="bg-btn bg-pop" style="background:linear-gradient(135deg,#aa00ff,#ff007f);" onclick="setBg('bg-pop-purple')">بنفسجي فاقع 💜</button>
-            </div>
-            <button type="button" class="btn-gray" style="width:100%;" onclick="closeModal('bg-modal')">إغلاق</button>
-        </div>
-    </div>
-
-    <div id="pin-modal" class="modal">
-        <div class="box">
-            <h3>🔑 تغيير كلمة السر</h3>
-            <p>الافتراضية: 0000 (تُحفظ لهذا الجهاز فقط)</p>
-            <input type="password" id="new-pin" placeholder="كلمة السر الجديدة" maxlength="12">
-            <div class="actions">
-                <button type="button" class="btn-green" onclick="savePin()">حفظ ✅</button>
-                <button type="button" class="btn-gray" onclick="resetPin()">استعادة 0000</button>
-                <button type="button" class="btn-gray" onclick="closeModal('pin-modal')">إلغاء</button>
-            </div>
-            <p id="pin-msg" style="margin-top:10px;margin-bottom:0;font-weight:bold;"></p>
-            <div class="pin-credits">
-                <div>حقوق البرمجة محفوظة للمطور Raafat al jalili</div>
-                <div>للتواصل: +963983577948</div>
-                <div>raftlayf@gmail.com</div>
-            </div>
-        </div>
-    </div>
-
-    <div id="confirm-modal" class="modal">
-        <div class="box">
-            <h3 style="color:#d90429;">هل أنت متأكد؟ ⚠️</h3>
-            <p id="confirm-txt">هل أنت متأكد أنك تريد الحذف؟</p>
-            <div class="actions">
-                <button type="button" class="btn-red" onclick="doDelete()">نعم، احذف 🗑️</button>
-                <button type="button" class="btn-gray" onclick="closeModal('confirm-modal')">إلغاء</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="calc-modal" class="modal">
-        <div class="calc-box">
-            <input type="text" id="calc-disp" readonly>
-            <div class="calc-keys">
-                <button type="button" onclick="cClear()" style="background:#ef476f;color:#fff;grid-column:span 2;">C</button>
-                <button type="button" onclick="cAdd('/')" style="background:#ffd166;">÷</button>
-                <button type="button" onclick="cAdd('*')" style="background:#ffd166;">×</button>
-                <button type="button" onclick="cAdd('7')">7</button><button type="button" onclick="cAdd('8')">8</button><button type="button" onclick="cAdd('9')">9</button>
-                <button type="button" onclick="cAdd('-')" style="background:#ffd166;">-</button>
-                <button type="button" onclick="cAdd('4')">4</button><button type="button" onclick="cAdd('5')">5</button><button type="button" onclick="cAdd('6')">6</button>
-                <button type="button" onclick="cAdd('+')" style="background:#ffd166;">+</button>
-                <button type="button" onclick="cAdd('1')">1</button><button type="button" onclick="cAdd('2')">2</button><button type="button" onclick="cAdd('3')">3</button>
-                <button type="button" onclick="cAdd('0')">0</button><button type="button" onclick="cAdd('.')">.</button>
-                <button type="button" onclick="cEq()" style="background:#06d6a0;color:#fff;grid-column:span 2;">=</button>
-            </div>
-            <button type="button" class="btn-gray" style="width:100%;margin-top:10px;" onclick="closeModal('calc-modal')">إغلاق ❌</button>
-        </div>
+        <div class="gear">⚙️</div>
+        <h1 id="main-msg">الموقع قيد الصيانة والتطوير</h1>
+        <p id="soon-msg" class="soon">سيتم فتحه قريباً</p>
+        <div class="dev" id="dev-msg">من المطور Raafat al jalili</div>
     </div>
 
     <script>
-        var K_TASKS = 'notes_tasks_v1', K_SHOP = 'notes_shop_v1', K_PIN = 'notes_pin_v1', K_BG = 'notes_bg_v1';
-        var tasks = JSON.parse(localStorage.getItem(K_TASKS) || '[]');
-        var shop = JSON.parse(localStorage.getItem(K_SHOP) || '[]');
-        var delTarget = null;
-
-        function norm(s) {
-            return String(s || '').replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 1632)).replace(/[۰-۹]/g, c => String(c.charCodeAt(0) - 1776));
-        }
-        function getPin() { return norm(localStorage.getItem(K_PIN) || '').trim() || '0000'; }
-        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-        function setBg(cls) { document.body.className = cls || ''; localStorage.setItem(K_BG, cls || ''); }
-
-        function login() {
-            if (norm(document.getElementById('pin-in').value).trim() === getPin()) {
-                document.getElementById('pin-err').style.display = 'none';
-                document.getElementById('login-screen').style.display = 'none';
-                document.getElementById('main-screen').style.display = 'block';
-                render();
-            } else { document.getElementById('pin-err').style.display = 'block'; }
-        }
-        function logout() {
-            document.getElementById('pin-in').value = '';
-            document.getElementById('main-screen').style.display = 'none';
-            document.getElementById('login-screen').style.display = 'block';
-        }
-        function savePin() {
-            var p = norm(document.getElementById('new-pin').value).trim();
-            var m = document.getElementById('pin-msg');
-            if (!p) { m.style.color = '#d90429'; m.textContent = 'اكتب كلمة سر أولاً!'; return; }
-            localStorage.setItem(K_PIN, p);
-            document.getElementById('new-pin').value = '';
-            m.style.color = '#2a9d8f'; m.textContent = 'تم الحفظ لهذا الجهاز!';
-        }
-        function resetPin() {
-            localStorage.removeItem(K_PIN);
-            var m = document.getElementById('pin-msg');
-            m.style.color = '#2563eb'; m.textContent = 'تمت الاستعادة إلى 0000';
-        }
-        function addTask() {
-            var el = document.getElementById('task-in'), v = el.value.trim();
-            if (!v) return;
-            tasks.push(v); localStorage.setItem(K_TASKS, JSON.stringify(tasks));
-            el.value = ''; render();
-        }
-        function addItem() {
-            var nEl = document.getElementById('item-name'), pEl = document.getElementById('item-price');
-            var n = nEl.value.trim(), pr = parseFloat(norm(pEl.value));
-            if (!n) return;
-            shop.push({ name: n, price: isNaN(pr) ? 0 : pr });
-            localStorage.setItem(K_SHOP, JSON.stringify(shop));
-            nEl.value = ''; pEl.value = ''; render();
-        }
-        function askOne(kind, idx) {
-            delTarget = { mode: 'one', kind: kind, idx: idx };
-            document.getElementById('confirm-txt').textContent = 'هل أنت متأكد أنك تريد حذف هذا العنصر؟';
-            openModal('confirm-modal');
-        }
-        function askClear(kind) {
-            delTarget = { mode: 'all', kind: kind };
-            document.getElementById('confirm-txt').textContent = 'هل أنت متأكد أنك تريد حذف جميع العناصر؟';
-            openModal('confirm-modal');
-        }
-        function doDelete() {
-            if (!delTarget) return;
-            if (delTarget.mode === 'one') {
-                if (delTarget.kind === 'tasks') { tasks.splice(delTarget.idx, 1); localStorage.setItem(K_TASKS, JSON.stringify(tasks)); }
-                else { shop.splice(delTarget.idx, 1); localStorage.setItem(K_SHOP, JSON.stringify(shop)); }
-            } else {
-                if (delTarget.kind === 'tasks') { tasks = []; localStorage.setItem(K_TASKS, '[]'); }
-                else { shop = []; localStorage.setItem(K_SHOP, '[]'); }
+        var lang = 'ar';
+        var texts = {
+            ar: {
+                btn: '🌐 English',
+                title: 'الموقع قيد الصيانة والتطوير',
+                main: 'الموقع قيد الصيانة والتطوير',
+                soon: 'سيتم فتحه قريباً',
+                dev: 'من المطور Raafat al jalili',
+                dir: 'rtl'
+            },
+            en: {
+                btn: '🌐 العربية',
+                title: 'Site Under Maintenance & Development',
+                main: 'The site is under maintenance and development',
+                soon: 'It will open soon',
+                dev: 'By developer Raafat al jalili',
+                dir: 'ltr'
             }
-            delTarget = null; closeModal('confirm-modal'); render();
-        }
-        function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-        function render() {
-            var tUl = document.getElementById('task-ul'); tUl.innerHTML = '';
-            tasks.forEach((t, i) => {
-                tUl.innerHTML += '<li><span>📌 ' + esc(t) + '</span><button type="button" class="btn-del" onclick="askOne(\'tasks\',' + i + ')">حذف 🗑️</button></li>';
-            });
-            var sUl = document.getElementById('shop-ul'), sum = 0; sUl.innerHTML = '';
-            shop.forEach((x, i) => {
-                sum += x.price;
-                sUl.innerHTML += '<li><span>🛍️ ' + esc(x.name) + ' - <strong>' + x.price.toLocaleString() + ' S.P</strong></span><button type="button" class="btn-del" onclick="askOne(\'shop\',' + i + ')">حذف 🗑️</button></li>';
-            });
-            document.getElementById('total-val').textContent = sum.toLocaleString();
+        };
+
+        function applyLang() {
+            var d = texts[lang];
+            document.documentElement.lang = lang;
+            document.documentElement.dir = d.dir;
+            document.getElementById('page-title').textContent = d.title;
+            document.getElementById('lang-btn').textContent = d.btn;
+            document.getElementById('main-msg').textContent = d.main;
+            document.getElementById('soon-msg').textContent = d.soon;
+            document.getElementById('dev-msg').textContent = d.dev;
         }
 
-        function shareShoppingAsImage() {
-            var width = 720;
-            var rowHeight = 58;
-            var count = shop.length;
-            var bodyRowsHeight = count > 0 ? (count * rowHeight) : 70;
-            var height = 250 + bodyRowsHeight;
-
-            var canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            var ctx = canvas.getContext('2d');
-
-            var grad = ctx.createLinearGradient(0, 0, width, height);
-            grad.addColorStop(0, '#e0eafc');
-            grad.addColorStop(1, '#cfdef3');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, width, height);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.roundRect(32, 32, width - 64, height - 64, 28);
-            ctx.fill();
-
-            ctx.direction = 'rtl';
-            ctx.textAlign = 'right';
-            ctx.fillStyle = '#1e3a8a';
-            ctx.font = 'bold 30px Tahoma, Arial, sans-serif';
-            ctx.fillText('ملاحظاتي — قائمة المشتريات 🛒', width - 64, 86);
-
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.lineWidth = 2;
-            ctx.setLineDash([8, 8]);
-            ctx.beginPath();
-            ctx.moveTo(64, 112);
-            ctx.lineTo(width - 64, 112);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            var y = 156;
-            var sum = 0;
-            if (count === 0) {
-                ctx.fillStyle = '#64748b';
-                ctx.font = '22px Tahoma, Arial, sans-serif';
-                ctx.fillText('القائمة فارغة حالياً', width - 64, y);
-                y += 56;
-            } else {
-                for (var i = 0; i < count; i++) {
-                    var item = shop[i];
-                    sum += item.price;
-                    ctx.fillStyle = '#f8fafc';
-                    ctx.beginPath();
-                    ctx.roundRect(64, y - 34, width - 128, 46, 12);
-                    ctx.fill();
-
-                    ctx.fillStyle = '#0f172a';
-                    ctx.font = 'bold 21px Tahoma, Arial, sans-serif';
-                    ctx.fillText((i + 1) + '. ' + item.name, width - 82, y - 4);
-
-                    ctx.textAlign = 'left';
-                    ctx.fillStyle = '#0284c7';
-                    ctx.fillText(item.price.toLocaleString() + ' S.P', 82, y - 4);
-                    ctx.textAlign = 'right';
-
-                    y += rowHeight;
-                }
-            }
-
-            ctx.fillStyle = '#fef08a';
-            ctx.beginPath();
-            ctx.roundRect(64, y - 24, width - 128, 54, 14);
-            ctx.fill();
-
-            ctx.fillStyle = '#1e293b';
-            ctx.font = 'bold 24px Tahoma, Arial, sans-serif';
-            ctx.fillText('المجموع: ' + sum.toLocaleString() + ' S.P', width - 82, y + 11);
-
-            ctx.fillStyle = '#6b7280';
-            ctx.font = '15px Tahoma, Arial, sans-serif';
-            ctx.fillText('Raafat al jalili • +963983577948 • raftlayf@gmail.com', width - 64, height - 48);
-
-            canvas.toBlob(function(blob) {
-                if (!blob) return;
-                var file = new File([blob], 'shopping-list.png', { type: 'image/png' });
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    navigator.share({
-                        files: [file],
-                        title: 'قائمة المشتريات — ملاحظاتي'
-                    }).catch(function() {});
-                } else {
-                    var url = URL.createObjectURL(blob);
-                    var a = document.createElement('a');
-                    a.href = url;
-                    a.download = 'shopping-list.png';
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
-                }
-            }, 'image/png');
+        function toggleLang() {
+            lang = (lang === 'ar') ? 'en' : 'ar';
+            applyLang();
         }
-
-        function cAdd(ch) { document.getElementById('calc-disp').value += ch; }
-        function cClear() { document.getElementById('calc-disp').value = ''; }
-        function cEq() {
-            var d = document.getElementById('calc-disp'), e = norm(d.value).trim();
-            if (!e || !/^[0-9+\-*/.() ]+$/.test(e)) { d.value = 'خطأ'; return; }
-            try { var r = new Function('return (' + e + ')')(); d.value = isFinite(r) ? r : 'خطأ'; } catch (_) { d.value = 'خطأ'; }
-        }
-        setBg(localStorage.getItem(K_BG) || '');
-        document.getElementById('pin-in').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
     </script>
 </body>
 </html>
