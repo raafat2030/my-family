@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل عائلتي 🏡</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Tahoma, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 50%, #A1C4FD 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        #login-screen {
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        .cute-icon {
+            font-size: 56px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #FF6B6B;
+            margin-bottom: 10px;
+            font-size: 26px;
+        }
+
+        p.subtitle {
+            color: #555;
+            margin-bottom: 18px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        input[type="password"], input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ffd6d6;
+            border-radius: 15px;
+            font-size: 16px;
+            outline: none;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: #FF6B6B;
+        }
+
+        button {
+            background: linear-gradient(45deg, #FF6B6B, #FF8E53);
+            color: #fff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #main-screen {
+            display: none;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dashed #ffd6d6;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .header h2 {
+            color: #2b9eb3;
+            font-size: 20px;
+        }
+
+        .header-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-calc {
+            background: #2b9eb3;
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+
+        .btn-logout {
+            background: #e63946;
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            border: 2px solid #e9ecef;
+        }
+
+        .section-title {
+            color: #222;
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .input-group input {
+            margin-bottom: 0;
+            text-align: right;
+            flex: 1 1 120px;
+        }
+
+        .btn-add {
+            background: #2a9d8f;
+            padding: 10px 16px;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            background: #fff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #eee;
+        }
+
+        .btn-delete {
+            background: #FF6B6B;
+            padding: 6px 10px;
+            font-size: 12px;
+            border-radius: 8px;
+        }
+
+        .total-box {
+            background: #FFE66D;
+            color: #222;
+            padding: 12px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 17px;
+            margin-top: 10px;
+            border: 2px dashed #e0b200;
+        }
+
+        #calc-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .calc-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 22px;
+            width: 290px;
+        }
+
+        #calc-display {
+            width: 100%;
+            height: 46px;
+            font-size: 22px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            background: #f1f3f5;
+            border: 1px solid #ddd;
+            margin-bottom: 12px;
+            text-align: left;
+            direction: ltr;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            direction: ltr;
+        }
+
+        .calc-btn {
+            padding: 13px;
+            font-size: 17px;
+            border-radius: 10px;
+            background: #e9ecef;
+            color: #222;
+        }
+
+        .calc-btn.op { background: #ffd166; }
+        .calc-btn.eq { background: #06d6a0; color: #fff; grid-column: span 2; }
+        .calc-btn.cl { background: #ef476f; color: #fff; grid-column: span 2; }
+        .close-calc { width: 100%; margin-top: 12px; background: #6c757d; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="login-screen">
+            <div class="cute-icon">🏡✨</div>
+            <h1>أهلاً بالعائلة الحلوة!</h1>
+            <p class="subtitle">أدخل كلمة السر</p>
+            <input type="password" id="pin-input" placeholder="••••" maxlength="4">
+            <br>
+            <button type="button" onclick="handleLogin()">دخول 🚀</button>
+            <p id="error-msg" style="color: #d90429; margin-top: 10px; display: none; font-size: 14px; font-weight: bold;">كلمة السر خطأ!</p>
+        </div>
+
+        <div id="main-screen">
+            <div class="header">
+                <h2>سجل عائلتي 💖</h2>
+                <div class="header-btns">
+                    <button type="button" class="btn-calc" onclick="toggleCalc()">🧮 حاسبة</button>
+                    <button type="button" class="btn-logout" onclick="handleLogout()">مغادرة 🚪</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">📝 قائمة المهام اليومية</div>
+                <div class="input-group">
+                    <input type="text" id="task-input" placeholder="شو بدنا نعمل اليوم؟...">
+                    <button type="button" class="btn-add" onclick="handleAddTask()">إضافة ➕</button>
+                </div>
+                <ul id="task-list"></ul>
+            </div>
+
+            <div class="section" style="border-color: #cde7ff; background: #f3f9ff;">
+                <div class="section-title">🛒 قائمة المشتريات</div>
+                <div class="input-group">
+                    <input type="text" id="item-name" placeholder="الغرض (مثلاً: خبز)">
+                    <input type="number" id="item-price" placeholder="السعر">
+                    <button type="button" class="btn-add" onclick="handleAddItem()">إضافة ➕</button>
+                </div>
+                <ul id="shopping-list"></ul>
+                <div class="total-box">
+                    المجموع: <span id="total-price">0</span> S.P 💵
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="calc-modal">
+        <div class="calc-box">
+            <input type="text" id="calc-display" readonly>
+            <div class="calc-grid">
+                <button type="button" class="calc-btn cl" onclick="clearCalc()">C</button>
+                <button type="button" class="calc-btn op" onclick="appendCalc('/')">÷</button>
+                <button type="button" class="calc-btn op" onclick="appendCalc('*')">×</button>
+
+                <button type="button" class="calc-btn" onclick="appendCalc('7')">7</button>
+                <button type="button" class="calc-btn" onclick="appendCalc('8')">8</button>
+                <button type="button" class="calc-btn" onclick="appendCalc('9')">9</button>
+                <button type="button" class="calc-btn op" onclick="appendCalc('-')">-</button>
+
+                <button type="button" class="calc-btn" onclick="appendCalc('4')">4</button>
+                <button type="button" class="calc-btn" onclick="appendCalc('5')">5</button>
+                <button type="button" class="calc-btn" onclick="appendCalc('6')">6</button>
+                <button type="button" class="calc-btn op" onclick="appendCalc('+')">+</button>
+
+                <button type="button" class="calc-btn" onclick="appendCalc('1')">1</button>
+                <button type="button" class="calc-btn" onclick="appendCalc('2')">2</button>
+                <button type="button" class="calc-btn" onclick="appendCalc('3')">3</button>
+                <button type="button" class="calc-btn" onclick="appendCalc('0')">0</button>
+
+                <button type="button" class="calc-btn" onclick="appendCalc('.')">.</button>
+                <button type="button" class="calc-btn eq" onclick="calculate()">=</button>
+            </div>
+            <button type="button" class="close-calc" onclick="toggleCalc()">إغلاق ❌</button>
+        </div>
+    </div>
+
+    <script>
+        var tasksData = [];
+        var shoppingData = [];
+
+        function normalizeDigits(text) {
+            return String(text || '')
+                .replace(/[٠-٩]/g, function(ch) { return String(ch.charCodeAt(0) - 1632); })
+                .replace(/[۰-۹]/g, function(ch) { return String(ch.charCodeAt(0) - 1776); });
+        }
+
+        function handleLogin() {
+            var inputEl = document.getElementById('pin-input');
+            var errEl = document.getElementById('error-msg');
+            var cleanPin = normalizeDigits(inputEl.value).replace(/\s+/g, '');
+
+            if (cleanPin === '0000') {
+                errEl.style.display = 'none';
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-screen').style.display = 'block';
+                renderAll();
+            } else {
+                errEl.style.display = 'block';
+            }
+        }
+
+        function handleLogout() {
+            document.getElementById('pin-input').value = '';
+            document.getElementById('main-screen').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'block';
+        }
+
+        function handleAddTask() {
+            var taskEl = document.getElementById('task-input');
+            var val = taskEl.value.trim();
+            if (!val) return;
+            tasksData.push(val);
+            taskEl.value = '';
+            renderTasks();
+        }
+
+        function handleDeleteTask(idx) {
+            tasksData.splice(idx, 1);
+            renderTasks();
+        }
+
+        function renderTasks() {
+            var ul = document.getElementById('task-list');
+            ul.innerHTML = '';
+            for (var i = 0; i < tasksData.length; i++) {
+                var li = document.createElement('li');
+                var span = document.createElement('span');
+                span.textContent = '📌 ' + tasksData[i];
+
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn-delete';
+                btn.textContent = 'حذف 🗑️';
+                btn.setAttribute('data-index', i);
+                btn.onclick = function() {
+                    handleDeleteTask(parseInt(this.getAttribute('data-index'), 10));
+                };
+
+                li.appendChild(span);
+                li.appendChild(btn);
+                ul.appendChild(li);
+            }
+        }
+
+        function handleAddItem() {
+            var nameEl = document.getElementById('item-name');
+            var priceEl = document.getElementById('item-price');
+            var name = nameEl.value.trim();
+            var priceNum = parseFloat(normalizeDigits(priceEl.value));
+            var price = isNaN(priceNum) ? 0 : priceNum;
+
+            if (!name) return;
+
+            shoppingData.push({ name: name, price: price });
+            nameEl.value = '';
+            priceEl.value = '';
+            renderShopping();
+        }
+
+        function handleDeleteItem(idx) {
+            shoppingData.splice(idx, 1);
+            renderShopping();
+        }
+
+        function renderShopping() {
+            var ul = document.getElementById('shopping-list');
+            var totalEl = document.getElementById('total-price');
+            ul.innerHTML = '';
+            var sum = 0;
+
+            for (var i = 0; i < shoppingData.length; i++) {
+                var item = shoppingData[i];
+                sum += item.price;
+
+                var li = document.createElement('li');
+                var span = document.createElement('span');
+                span.innerHTML = '🛍️ ' + escapeHtml(item.name) + ' - <strong>' + item.price.toLocaleString() + ' S.P</strong>';
+
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn-delete';
+                btn.textContent = 'حذف 🗑️';
+                btn.setAttribute('data-index', i);
+                btn.onclick = function() {
+                    handleDeleteItem(parseInt(this.getAttribute('data-index'), 10));
+                };
+
+                li.appendChild(span);
+                li.appendChild(btn);
+                ul.appendChild(li);
+            }
+
+            totalEl.textContent = sum.toLocaleString();
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderAll() {
+            renderTasks();
+            renderShopping();
+        }
+
+        function toggleCalc() {
+            var modal = document.getElementById('calc-modal');
+            modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function appendCalc(ch) {
+            document.getElementById('calc-display').value += ch;
+        }
+
+        function clearCalc() {
+            document.getElementById('calc-display').value = '';
+        }
+
+        function calculate() {
+            var disp = document.getElementById('calc-display');
+            var expr = normalizeDigits(disp.value).trim();
+            if (!expr) return;
+            if (!/^[0-9+\-*/.() ]+$/.test(expr)) {
+                disp.value = 'خطأ';
+                return;
+            }
+            try {
+                var result = new Function('return (' + expr + ')')();
+                if (typeof result === 'number' && isFinite(result)) {
+                    disp.value = result;
+                } else {
+                    disp.value = 'خطأ';
+                }
+            } catch (err) {
+                disp.value = 'خطأ';
+            }
+        }
+    </script>
+</body>
+</html>
