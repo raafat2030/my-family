@@ -152,11 +152,11 @@
     <div id="pin-modal" class="modal">
         <div class="box">
             <h3>🔑 تغيير كلمة السر</h3>
-            <p>الافتراضية: 2222 (تُحفظ لهذا الجهاز فقط)</p>
+            <p>الافتراضية: 0000 (تُحفظ لهذا الجهاز فقط)</p>
             <input type="password" id="new-pin" placeholder="كلمة السر الجديدة" maxlength="12">
             <div class="actions">
                 <button type="button" class="btn-green" onclick="savePin()">حفظ ✅</button>
-                <button type="button" class="btn-gray" onclick="resetPin()">استعادة 2222</button>
+                <button type="button" class="btn-gray" onclick="resetPin()">استعادة 0000</button>
                 <button type="button" class="btn-gray" onclick="closeModal('pin-modal')">إلغاء</button>
             </div>
             <p id="pin-msg" style="margin-top:10px;margin-bottom:0;font-weight:bold;"></p>
@@ -207,7 +207,7 @@
         function norm(s) {
             return String(s || '').replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 1632)).replace(/[۰-۹]/g, c => String(c.charCodeAt(0) - 1776));
         }
-        function getPin() { return norm(localStorage.getItem(K_PIN) || '').trim() || '2222'; }
+        function getPin() { return norm(localStorage.getItem(K_PIN) || '').trim() || '0000'; }
         function openModal(id) { document.getElementById(id).style.display = 'flex'; }
         function closeModal(id) { document.getElementById(id).style.display = 'none'; }
         function setBg(cls) { document.body.className = cls || ''; localStorage.setItem(K_BG, cls || ''); }
@@ -236,7 +236,7 @@
         function resetPin() {
             localStorage.removeItem(K_PIN);
             var m = document.getElementById('pin-msg');
-            m.style.color = '#2563eb'; m.textContent = 'تمت الاستعادة إلى 2222';
+            m.style.color = '#2563eb'; m.textContent = 'تمت الاستعادة إلى 0000';
         }
         function addTask() {
             var el = document.getElementById('task-in'), v = el.value.trim();
