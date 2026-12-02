@@ -10,12 +10,16 @@
     <title>ملاحظاتي 📝</title>
     <style>
         * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; margin: 0; padding: 0; }
-        body { background: linear-gradient(135deg, #e0eafc, #cfdef3); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 15px; }
+        body { background: linear-gradient(135deg, #e0eafc, #cfdef3); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 15px; transition: background 0.25s ease, background-color 0.25s ease; }
         body.bg-mint { background: linear-gradient(135deg, #d8f3dc, #edfbf2); }
         body.bg-lav { background: linear-gradient(135deg, #e7e1ff, #f5f2ff); }
         body.bg-sand { background: linear-gradient(135deg, #f6ead8, #fbf5ec); }
         body.bg-dots { background-color: #eef3f8; background-image: radial-gradient(#9fb3c8 1.3px, transparent 1.3px); background-size: 20px 20px; }
-        body.bg-grid { background-color: #f4f6f9; background-image: linear-gradient(to right, rgba(120,144,156,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(120,144,156,0.16) 1px, transparent 1px); background-size: 24px 24px; }
+        body.bg-pop-red { background: linear-gradient(135deg, #ff2a5f, #ff6b8b); }
+        body.bg-pop-orange { background: linear-gradient(135deg, #ff6a00, #ffb703); }
+        body.bg-pop-lime { background: linear-gradient(135deg, #00e676, #aeea00); }
+        body.bg-pop-blue { background: linear-gradient(135deg, #00b0ff, #2979ff); }
+        body.bg-pop-purple { background: linear-gradient(135deg, #aa00ff, #ff007f); }
         .container { background: #fff; width: 100%; max-width: 500px; border-radius: 25px; padding: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.12); }
         #login-screen, #main-screen, .modal { display: none; }
         #login-screen { display: block; text-align: center; padding: 15px 0; }
@@ -51,6 +55,7 @@
         .pin-credits { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cbd5e1; font-size: 12.5px; color: #475569; line-height: 1.65; }
         .bg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
         .bg-btn { background: #f1f5f9; color: #1e293b; border: 2px solid #cbd5e1; font-size: 13px; }
+        .bg-pop { color: #fff; border-color: rgba(255,255,255,0.6); text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
         .calc-box { background: #fff; padding: 18px; border-radius: 20px; width: 280px; }
         #calc-disp { width: 100%; height: 42px; font-size: 20px; margin-bottom: 10px; text-align: left; direction: ltr; }
         .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; direction: ltr; }
@@ -134,7 +139,11 @@
                 <button type="button" class="bg-btn" onclick="setBg('bg-lav')">بنفسجي خفيف</button>
                 <button type="button" class="bg-btn" onclick="setBg('bg-sand')">رملي دافئ</button>
                 <button type="button" class="bg-btn" onclick="setBg('bg-dots')">شكل نقاط ••</button>
-                <button type="button" class="bg-btn" onclick="setBg('bg-grid')">شكل مربعات #</button>
+                <button type="button" class="bg-btn bg-pop" style="background:linear-gradient(135deg,#ff2a5f,#ff6b8b);" onclick="setBg('bg-pop-red')">أحمر فاقع 🔥</button>
+                <button type="button" class="bg-btn bg-pop" style="background:linear-gradient(135deg,#ff6a00,#ffb703);" onclick="setBg('bg-pop-orange')">برتقالي فاقع 🧡</button>
+                <button type="button" class="bg-btn bg-pop" style="background:linear-gradient(135deg,#00e676,#aeea00);color:#111;text-shadow:none;" onclick="setBg('bg-pop-lime')">ليموني فاقع ⚡</button>
+                <button type="button" class="bg-btn bg-pop" style="background:linear-gradient(135deg,#00b0ff,#2979ff);" onclick="setBg('bg-pop-blue')">أزرق كهربائي 💙</button>
+                <button type="button" class="bg-btn bg-pop" style="background:linear-gradient(135deg,#aa00ff,#ff007f);" onclick="setBg('bg-pop-purple')">بنفسجي فاقع 💜</button>
             </div>
             <button type="button" class="btn-gray" style="width:100%;" onclick="closeModal('bg-modal')">إغلاق</button>
         </div>
