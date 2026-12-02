@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="1796210170992.jpg">
+    <link rel="apple-touch-icon" href="1796210170992.jpg">
+    <link rel="icon" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
     <title>ملاحظاتي 📝</title>
     <style>
         * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; margin: 0; padding: 0; }
@@ -21,6 +23,7 @@
         .subtitle { color: #555; margin-bottom: 16px; font-weight: bold; }
         input { width: 100%; padding: 11px 14px; border: 2px solid #d6e4f0; border-radius: 14px; font-size: 15px; outline: none; margin-bottom: 12px; text-align: center; }
         button { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; }
+        .login-credits { margin-top: 22px; padding-top: 12px; border-top: 1px dashed #e2e8f0; font-size: 11.5px; color: #6b7280; line-height: 1.7; }
         .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed #dbeafe; padding-bottom: 12px; margin-bottom: 16px; gap: 8px; flex-wrap: wrap; }
         .header h2 { color: #1e3a8a; font-size: 20px; }
         .btns { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -29,7 +32,9 @@
         .btn-calc { background: #2b9eb3; }
         .btn-out { background: #e63946; }
         .section { background: #f8f9fa; padding: 14px; border-radius: 18px; margin-bottom: 16px; border: 2px solid #e9ecef; }
-        .sec-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+        .sec-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+        .sec-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+        .btn-share { background: #0284c7; padding: 6px 10px; font-size: 12px; }
         .btn-clear { background: #d90429; padding: 6px 10px; font-size: 12px; }
         .row { display: flex; gap: 8px; margin-bottom: 10px; }
         .row input { margin-bottom: 0; text-align: right; }
@@ -65,6 +70,10 @@
             <input type="password" id="pin-in" placeholder="••••" maxlength="12" autocomplete="off">
             <button type="button" onclick="login()">دخول 🚀</button>
             <p id="pin-err" style="color:#d90429;margin-top:10px;display:none;font-weight:bold;">كلمة السر خطأ!</p>
+            <div class="login-credits">
+                <div>حقوق البرمجة محفوظة للمطور Raafat al jalili</div>
+                <div>للتواصل: +963983577948 • raftlayf@gmail.com</div>
+            </div>
         </div>
 
         <div id="main-screen">
@@ -81,7 +90,9 @@
             <div class="section">
                 <div class="sec-top">
                     <strong>📌 قائمة المهام</strong>
-                    <button type="button" class="btn-clear" onclick="askClear('tasks')">حذف الكل 🧹</button>
+                    <div class="sec-actions">
+                        <button type="button" class="btn-clear" onclick="askClear('tasks')">حذف الكل 🧹</button>
+                    </div>
                 </div>
                 <div class="row">
                     <input type="text" id="task-in" placeholder="اكتب ملاحظة أو مهمة...">
@@ -93,7 +104,10 @@
             <div class="section">
                 <div class="sec-top">
                     <strong>🛒 قائمة المشتريات</strong>
-                    <button type="button" class="btn-clear" onclick="askClear('shop')">حذف الكل 🧹</button>
+                    <div class="sec-actions">
+                        <button type="button" class="btn-share" onclick="shareShoppingAsImage()">📤 مشاركة</button>
+                        <button type="button" class="btn-clear" onclick="askClear('shop')">حذف الكل 🧹</button>
+                    </div>
                 </div>
                 <div class="row">
                     <input type="text" id="item-name" placeholder="الغرض">
@@ -263,6 +277,108 @@
             });
             document.getElementById('total-val').textContent = sum.toLocaleString();
         }
+
+        function shareShoppingAsImage() {
+            var width = 720;
+            var rowHeight = 58;
+            var count = shop.length;
+            var bodyRowsHeight = count > 0 ? (count * rowHeight) : 70;
+            var height = 250 + bodyRowsHeight;
+
+            var canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            var ctx = canvas.getContext('2d');
+
+            var grad = ctx.createLinearGradient(0, 0, width, height);
+            grad.addColorStop(0, '#e0eafc');
+            grad.addColorStop(1, '#cfdef3');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(32, 32, width - 64, height - 64, 28);
+            ctx.fill();
+
+            ctx.direction = 'rtl';
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#1e3a8a';
+            ctx.font = 'bold 30px Tahoma, Arial, sans-serif';
+            ctx.fillText('ملاحظاتي — قائمة المشتريات 🛒', width - 64, 86);
+
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([8, 8]);
+            ctx.beginPath();
+            ctx.moveTo(64, 112);
+            ctx.lineTo(width - 64, 112);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            var y = 156;
+            var sum = 0;
+            if (count === 0) {
+                ctx.fillStyle = '#64748b';
+                ctx.font = '22px Tahoma, Arial, sans-serif';
+                ctx.fillText('القائمة فارغة حالياً', width - 64, y);
+                y += 56;
+            } else {
+                for (var i = 0; i < count; i++) {
+                    var item = shop[i];
+                    sum += item.price;
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.beginPath();
+                    ctx.roundRect(64, y - 34, width - 128, 46, 12);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = 'bold 21px Tahoma, Arial, sans-serif';
+                    ctx.fillText((i + 1) + '. ' + item.name, width - 82, y - 4);
+
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = '#0284c7';
+                    ctx.fillText(item.price.toLocaleString() + ' S.P', 82, y - 4);
+                    ctx.textAlign = 'right';
+
+                    y += rowHeight;
+                }
+            }
+
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.roundRect(64, y - 24, width - 128, 54, 14);
+            ctx.fill();
+
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 24px Tahoma, Arial, sans-serif';
+            ctx.fillText('المجموع: ' + sum.toLocaleString() + ' S.P', width - 82, y + 11);
+
+            ctx.fillStyle = '#6b7280';
+            ctx.font = '15px Tahoma, Arial, sans-serif';
+            ctx.fillText('Raafat al jalili • +963983577948 • raftlayf@gmail.com', width - 64, height - 48);
+
+            canvas.toBlob(function(blob) {
+                if (!blob) return;
+                var file = new File([blob], 'shopping-list.png', { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    navigator.share({
+                        files: [file],
+                        title: 'قائمة المشتريات — ملاحظاتي'
+                    }).catch(function() {});
+                } else {
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'shopping-list.png';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+                }
+            }, 'image/png');
+        }
+
         function cAdd(ch) { document.getElementById('calc-disp').value += ch; }
         function cClear() { document.getElementById('calc-disp').value = ''; }
         function cEq() {
