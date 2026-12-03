@@ -3,129 +3,1431 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="page-title">الموقع قيد الصيانة والتطوير 🔧</title>
+    <link rel="icon" href="1796210170992.jpg">
+    <link rel="apple-touch-icon" href="1796210170992.jpg">
+    <link rel="icon" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <title id="page-title">ملاحظاتي 📝</title>
     <style>
         * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; margin: 0; padding: 0; }
         body {
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
             min-height: 100vh;
-            background: linear-gradient(135deg, #0f172a, #1e293b);
-            color: #f8fafc;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 15px;
+            overscroll-behavior-y: none;
+            transition: background 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
         }
-        .card {
-            width: 100%;
-            max-width: 460px;
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 24px;
-            padding: 28px 22px;
-            text-align: center;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-            animation: fadeUp 0.35s ease;
+        body.bg-mint { background: linear-gradient(135deg, #d8f3dc, #edfbf2); }
+        body.bg-lav { background: linear-gradient(135deg, #e7e1ff, #f5f2ff); }
+        body.bg-sand { background: linear-gradient(135deg, #f6ead8, #fbf5ec); }
+        body.bg-dots { background-color: #eef3f8; background-image: radial-gradient(#9fb3c8 1.3px, transparent 1.3px); background-size: 20px 20px; }
+        body.bg-pop-red { background: linear-gradient(135deg, #ff2a5f, #ff6b8b); }
+        body.bg-pop-orange { background: linear-gradient(135deg, #ff6a00, #ffb703); }
+        body.bg-pop-lime { background: linear-gradient(135deg, #00e676, #aeea00); }
+        body.bg-pop-blue { background: linear-gradient(135deg, #00b0ff, #2979ff); }
+        body.bg-pop-purple { background: linear-gradient(135deg, #aa00ff, #ff007f); }
+
+        body.bg-geo-circles {
+            background-color: #e0f2fe;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Ccircle cx='24' cy='24' r='11' fill='%230284c7' fill-opacity='0.22'/%3E%3Ccircle cx='72' cy='48' r='13' fill='%230ea5e9' fill-opacity='0.20'/%3E%3Ccircle cx='34' cy='76' r='8' fill='%2338bdf8' fill-opacity='0.26'/%3E%3C/svg%3E");
+            background-size: 96px 96px;
         }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        body.bg-geo-squares {
+            background-color: #fef3c7;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect x='14' y='16' width='20' height='20' rx='4' fill='%23d97706' fill-opacity='0.22'/%3E%3Crect x='60' y='52' width='22' height='22' rx='4' transform='rotate(12 71 63)' fill='%23f59e0b' fill-opacity='0.24'/%3E%3Crect x='58' y='14' width='14' height='14' rx='3' fill='%23ea580c' fill-opacity='0.18'/%3E%3C/svg%3E");
+            background-size: 96px 96px;
         }
-        .top-bar {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 18px;
+        body.bg-geo-triangles {
+            background-color: #fce7f3;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpolygon points='24,12 36,34 12,34' fill='%23db2777' fill-opacity='0.22'/%3E%3Cpolygon points='70,46 84,72 56,72' fill='%23ec4899' fill-opacity='0.22'/%3E%3Cpolygon points='26,64 36,82 16,82' fill='%239333ea' fill-opacity='0.18'/%3E%3C/svg%3E");
+            background-size: 96px 96px;
         }
-        .btn-lang {
-            background: #334155;
-            color: #f8fafc;
-            border: 1px solid #475569;
-            padding: 7px 14px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.2s ease, transform 0.15s ease;
+        body.bg-geo-mix {
+            background-color: #ecfdf5;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Ccircle cx='24' cy='24' r='10' fill='%23059669' fill-opacity='0.22'/%3E%3Crect x='66' y='16' width='18' height='18' rx='3' fill='%232563eb' fill-opacity='0.20'/%3E%3Cpolygon points='28,66 40,88 16,88' fill='%23d97706' fill-opacity='0.22'/%3E%3Ccircle cx='78' cy='80' r='9' fill='%23e11d48' fill-opacity='0.20'/%3E%3C/svg%3E");
+            background-size: 112px 112px;
         }
-        .btn-lang:hover { background: #475569; }
-        .btn-lang:active { transform: scale(0.96); }
-        .gear {
-            font-size: 52px;
-            margin-bottom: 14px;
-            display: inline-block;
-            animation: spinSlow 8s linear infinite;
+
+        /* الوضع الداكن الرمادي / أبيض وأسود للصفحة الرئيسية فقط */
+        body.main-mono-dark {
+            background: #2c2d30 !important;
+            background-image: none !important;
         }
-        @keyframes spinSlow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
+        body.main-mono-dark #main-screen .container,
+        body.main-mono-dark .container.mono-card {
+            background: #383a3f;
+            color: #f3f4f6;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            border: 1px solid #4e5158;
         }
-        h1 {
-            font-size: 22px;
-            line-height: 1.5;
-            margin-bottom: 10px;
+        body.main-mono-dark #main-screen .header {
+            border-bottom-color: #555860;
+        }
+        body.main-mono-dark #main-screen .header h2 {
             color: #ffffff;
         }
-        .soon {
+        body.main-mono-dark #main-screen .section {
+            background: #2e3035;
+            border-color: #484b52;
+        }
+        body.main-mono-dark #main-screen input {
+            background: #1f2023;
+            color: #ffffff;
+            border-color: #595c65;
+        }
+        body.main-mono-dark #main-screen input::placeholder {
+            color: #a1a5ae;
+        }
+        body.main-mono-dark #main-screen li {
+            background: #3d3f45;
+            color: #ffffff;
+            border-color: #52555d;
+        }
+        body.main-mono-dark #main-screen .total {
+            background: #18181a;
+            color: #ffffff;
+            border: 1px solid #6b6e77;
+        }
+        body.main-mono-dark #main-screen .inv-card {
+            background: #3d3f45;
+            border-color: #555860;
+        }
+        body.main-mono-dark #main-screen .inv-title,
+        body.main-mono-dark #main-screen .inv-total,
+        body.main-mono-dark #main-screen .inv-details {
+            color: #ffffff;
+        }
+        body.main-mono-dark #main-screen .inv-meta,
+        body.main-mono-dark #main-screen .empty-note,
+        body.main-mono-dark #main-screen .main-footer {
+            color: #c4c7cf;
+        }
+        body.main-mono-dark #main-screen .inv-details {
+            border-top-color: #5c5f68;
+        }
+        body.main-mono-dark #main-screen .main-footer {
+            border-top-color: #52555d;
+        }
+        body.main-mono-dark #main-screen button {
+            background: #4b4e56;
+            color: #ffffff;
+            border: 1px solid #727680;
+        }
+        body.main-mono-dark #main-screen button:hover {
+            background: #5c606a;
+        }
+        body.main-mono-dark #main-screen .btn-dark-toggle.is-active {
+            background: #ffffff;
+            color: #18181a;
+            border-color: #ffffff;
+        }
+
+        /* أنيميشنات الانتقال والتبديل */
+        @keyframes softPopIn {
+            0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes themePulse {
+            0% { transform: scale(1); }
+            45% { transform: scale(0.988); }
+            100% { transform: scale(1); }
+        }
+        @keyframes langSlideFade {
+            0% { opacity: 0.45; transform: translateY(-4px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .anim-screen-enter {
+            animation: softPopIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .anim-theme-switch {
+            animation: themePulse 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .anim-lang-switch .container {
+            animation: langSlideFade 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .container {
+            background: #fff;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+            transition: background-color 0.38s ease, color 0.35s ease, box-shadow 0.38s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #login-screen, #main-screen, .modal { display: none; }
+        #login-screen { display: block; text-align: center; padding: 15px 0; }
+        .lang-top { display: flex; justify-content: center; margin-bottom: 10px; }
+        .btn-lang { background: #334155; color: #fff; padding: 6px 12px; font-size: 12.5px; border-radius: 10px; }
+        h1 { color: #2b5876; margin-bottom: 10px; font-size: 26px; }
+        .subtitle { color: #555; margin-bottom: 16px; font-weight: bold; }
+        input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid #d6e4f0;
+            border-radius: 14px;
             font-size: 15px;
-            color: #38bdf8;
+            outline: none;
+            margin-bottom: 12px;
+            text-align: center;
+            transition: border-color 0.25s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.25s ease;
+        }
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+        button {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 14px;
             font-weight: bold;
-            margin-bottom: 22px;
+            cursor: pointer;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
         }
-        .dev {
-            padding-top: 14px;
-            border-top: 1px dashed #334155;
-            font-size: 13px;
-            color: #cbd5e1;
-            line-height: 1.7;
+        button:active {
+            transform: scale(0.95);
         }
+        .login-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .btn-bio-login { background: #0f766e; }
+        .btn-nopin { background: #d97706; }
+        .login-credits { margin-top: 22px; padding-top: 12px; border-top: 1px dashed #e2e8f0; font-size: 11.5px; color: #6b7280; line-height: 1.7; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed #dbeafe; padding-bottom: 12px; margin-bottom: 16px; gap: 8px; flex-wrap: wrap; }
+        .header h2 { color: #1e3a8a; font-size: 20px; }
+        .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+        .btn-dark-toggle { background: #475569; }
+        .btn-bg { background: #0ea5e9; }
+        .btn-sec { background: #6c5ce7; }
+        .btn-calc { background: #2b9eb3; }
+        .btn-out { background: #e63946; }
+        .section {
+            background: #f8f9fa;
+            padding: 14px;
+            border-radius: 18px;
+            margin-bottom: 16px;
+            border: 2px solid #e9ecef;
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+        .sec-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+        .sec-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+        .btn-save-inv { background: #16a34a; padding: 6px 10px; font-size: 12px; }
+        .btn-share { background: #0284c7; padding: 6px 10px; font-size: 12px; }
+        .btn-clear { background: #d90429; padding: 6px 10px; font-size: 12px; }
+        .row { display: flex; gap: 8px; margin-bottom: 10px; }
+        .row input { margin-bottom: 0; text-align: start; }
+        .btn-add { background: #2a9d8f; white-space: nowrap; }
+        ul { list-style: none; }
+        li {
+            background: #fff;
+            padding: 9px 12px;
+            border-radius: 10px;
+            margin-bottom: 7px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #eee;
+            animation: softPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+        .btn-del { background: #ef4444; padding: 5px 9px; font-size: 12px; }
+        .btn-view { background: #4f46e5; padding: 5px 9px; font-size: 12px; }
+        .total { background: #fef08a; padding: 10px; border-radius: 12px; text-align: center; font-weight: bold; margin-top: 8px; transition: background-color 0.3s ease, color 0.3s ease; }
+        .inv-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; animation: softPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; transition: background-color 0.3s ease, border-color 0.3s ease; }
+        .inv-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+        .inv-title { font-weight: bold; color: #0f172a; font-size: 14px; }
+        .inv-meta { font-size: 12px; color: #64748b; }
+        .inv-total { font-weight: bold; color: #15803d; font-size: 13px; margin-top: 4px; }
+        .inv-btns { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+        .inv-details { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; font-size: 13px; color: #334155; display: none; }
+        .inv-details div { padding: 3px 0; display: flex; justify-content: space-between; }
+        .status-toast { font-size: 12.5px; font-weight: bold; margin-top: 8px; text-align: center; min-height: 18px; }
+        .empty-note { text-align: center; color: #64748b; font-size: 13px; padding: 8px 4px; }
+        .main-footer { text-align: center; font-size: 11.5px; color: #6b7280; margin-top: 12px; padding-top: 10px; border-top: 1px solid #e5e7eb; line-height: 1.6; }
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.55); justify-content: center; align-items: center; z-index: 999; padding: 15px; backdrop-filter: blur(2px); }
+        .box { background: #fff; padding: 20px; border-radius: 20px; width: 100%; max-width: 360px; text-align: center; max-height: 90vh; overflow-y: auto; animation: softPopIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .box h3 { margin-bottom: 10px; color: #1e3a8a; }
+        .box p { margin-bottom: 14px; color: #555; font-size: 14px; }
+        .sec-block { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; margin-bottom: 12px; text-align: start; }
+        .sec-block-title { font-weight: bold; font-size: 13.5px; color: #0f172a; margin-bottom: 8px; }
+        .bio-status-txt { font-size: 12.5px; color: #475569; margin-bottom: 10px; line-height: 1.5; }
+        .pin-credits { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cbd5e1; font-size: 12.5px; color: #475569; line-height: 1.65; }
+        .bg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+        .bg-btn { background: #f1f5f9; color: #1e293b; border: 2px solid #cbd5e1; font-size: 13px; }
+        .bg-pop { color: #fff; border-color: rgba(255,255,255,0.6); text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
+        .calc-box { background: #fff; padding: 18px; border-radius: 20px; width: 280px; animation: softPopIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        #calc-disp { width: 100%; height: 42px; font-size: 20px; margin-bottom: 10px; text-align: left; direction: ltr; }
+        .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; direction: ltr; }
+        .calc-keys button { padding: 12px; background: #e9ecef; color: #222; }
+        .actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .btn-gray { background: #6c757d; }
+        .btn-red { background: #d90429; }
+        .btn-green { background: #2a9d8f; }
     </style>
 </head>
 <body>
-    <div class="card">
-        <div class="top-bar">
-            <button type="button" id="lang-btn" class="btn-lang" onclick="toggleLang()">🌐 English</button>
+    <div class="container" id="main-container">
+        <div id="login-screen">
+            <div class="lang-top">
+                <button type="button" id="lang-toggle-login-btn" class="btn-lang" onclick="toggleLang()">🌐 English</button>
+            </div>
+            <div style="font-size:48px;margin-bottom:8px;">📝</div>
+            <h1 id="app-title-login">ملاحظاتي</h1>
+            <p id="login-subtitle" class="subtitle">أدخل كلمة السر (الافتراضية: 0000)</p>
+            <input type="password" id="pin-in" placeholder="0000" maxlength="12" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();login();}">
+            <div class="login-actions">
+                <button type="button" id="login-btn" onclick="login()">دخول 🚀</button>
+                <button type="button" id="bio-login-btn" class="btn-bio-login" style="display:none;" onclick="loginWithBiometric()">دخول بالبصمة 👆</button>
+            </div>
+            <p id="pin-err" style="color:#d90429;margin-top:10px;display:none;font-weight:bold;">كلمة السر خطأ! الافتراضية هي 0000</p>
+            <div class="login-credits">
+                <div id="credits-dev-login">حقوق البرمجة محفوظة للمطور Raafat al jalili</div>
+                <div id="credits-contact-login">للتواصل: +963983577948 • raftlayf@gmail.com</div>
+            </div>
         </div>
-        <div class="gear">⚙️</div>
-        <h1 id="main-msg">الموقع قيد الصيانة والتطوير</h1>
-        <p id="soon-msg" class="soon">سيتم فتحه قريباً</p>
-        <div class="dev" id="dev-msg">من المطور Raafat al jalili</div>
+
+        <div id="main-screen">
+            <div class="header">
+                <h2 id="app-title-main">ملاحظاتي 📝</h2>
+                <div class="btns">
+                    <button type="button" id="lang-toggle-main-btn" class="btn-lang" onclick="toggleLang()">🌐 English</button>
+                    <button type="button" class="btn-dark-toggle" id="btn-toggle-dark" onclick="toggleMainDarkMode()">🌙 داكن</button>
+                    <button type="button" class="btn-bg" id="btn-open-bg" onclick="openModal('bg-modal')">🎨 خلفية</button>
+                    <button type="button" class="btn-sec" id="btn-open-sec" onclick="openSecurityModal()">🔐 الأمان</button>
+                    <button type="button" class="btn-calc" id="btn-open-calc" onclick="openModal('calc-modal')">🧮 حاسبة</button>
+                    <button type="button" class="btn-out" id="btn-logout" onclick="logout()">مغادرة 🚪</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="sec-top">
+                    <strong id="sec-tasks-title">📌 قائمة المهام</strong>
+                    <div class="sec-actions">
+                        <button type="button" class="btn-clear" id="btn-clear-tasks" onclick="askClear('tasks')">حذف الكل 🧹</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <input type="text" id="task-in" placeholder="اكتب ملاحظة أو مهمة..." onkeydown="if(event.key==='Enter'){event.preventDefault();addTask();}">
+                    <button type="button" class="btn-add" id="btn-add-task" onclick="addTask()">إضافة ➕</button>
+                </div>
+                <ul id="task-ul"></ul>
+            </div>
+
+            <div class="section">
+                <div class="sec-top">
+                    <strong id="sec-shop-title">🛒 قائمة المشتريات</strong>
+                    <div class="sec-actions">
+                        <button type="button" class="btn-save-inv" id="btn-save-inv" onclick="saveCurrentInvoice()">حفظ فاتورة 💾</button>
+                        <button type="button" class="btn-share" id="btn-share-shop" onclick="shareShoppingAsImage()">📤 مشاركة</button>
+                        <button type="button" class="btn-clear" id="btn-clear-shop" onclick="askClear('shop')">حذف الكل 🧹</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <input type="text" id="item-name" placeholder="الغرض">
+                    <input type="number" id="item-price" placeholder="السعر">
+                    <button type="button" class="btn-add" id="btn-add-item" onclick="addItem()">إضافة ➕</button>
+                </div>
+                <ul id="shop-ul"></ul>
+                <div class="total" id="shop-total-box">المجموع: <span id="total-val">0</span> S.P 💵</div>
+                <div id="shop-status" class="status-toast"></div>
+            </div>
+
+            <div class="section">
+                <div class="sec-top">
+                    <strong id="sec-inv-title">🧾 سجل الفواتير المحفوظة</strong>
+                    <div class="sec-actions">
+                        <button type="button" class="btn-clear" id="btn-clear-inv" onclick="askClear('invoices')">حذف السجل 🧹</button>
+                    </div>
+                </div>
+                <div id="invoices-list"></div>
+            </div>
+
+            <div class="main-footer" id="main-footer-txt">
+                حقوق البرمجة محفوظة للمطور Raafat al jalili • للتواصل: +963983577948 • raftlayf@gmail.com
+            </div>
+        </div>
+    </div>
+
+    <div id="bg-modal" class="modal">
+        <div class="box">
+            <h3 id="bg-modal-title">🎨 اختر شكل الخلفية</h3>
+            <p id="bg-modal-sub">ينحفظ اختيارك على هذا الجهاز</p>
+            <div class="bg-grid">
+                <button type="button" class="bg-btn" id="bg-lbl-calm" onclick="setBg('')">أزرق هادئ</button>
+                <button type="button" class="bg-btn" id="bg-lbl-mint" onclick="setBg('bg-mint')">أخضر نعناعي</button>
+                <button type="button" class="bg-btn" id="bg-lbl-lav" onclick="setBg('bg-lav')">بنفسجي خفيف</button>
+                <button type="button" class="bg-btn" id="bg-lbl-sand" onclick="setBg('bg-sand')">رملي دافئ</button>
+                <button type="button" class="bg-btn" id="bg-lbl-dots" onclick="setBg('bg-dots')">شكل نقاط ••</button>
+                <button type="button" class="bg-btn" id="bg-lbl-geo-circles" onclick="setBg('bg-geo-circles')">دوائر ⚪</button>
+                <button type="button" class="bg-btn" id="bg-lbl-geo-squares" onclick="setBg('bg-geo-squares')">مربعات 🟦</button>
+                <button type="button" class="bg-btn" id="bg-lbl-geo-triangles" onclick="setBg('bg-geo-triangles')">مثلثات 🔺</button>
+                <button type="button" class="bg-btn" id="bg-lbl-geo-mix" style="grid-column:span 2;" onclick="setBg('bg-geo-mix')">أشكال منوعة 🔷</button>
+                <button type="button" class="bg-btn bg-pop" id="bg-lbl-red" style="background:linear-gradient(135deg,#ff2a5f,#ff6b8b);" onclick="setBg('bg-pop-red')">أحمر فاقع 🔥</button>
+                <button type="button" class="bg-btn bg-pop" id="bg-lbl-orange" style="background:linear-gradient(135deg,#ff6a00,#ffb703);" onclick="setBg('bg-pop-orange')">برتقالي فاقع 🧡</button>
+                <button type="button" class="bg-btn bg-pop" id="bg-lbl-lime" style="background:linear-gradient(135deg,#00e676,#aeea00);color:#111;text-shadow:none;" onclick="setBg('bg-pop-lime')">ليموني فاقع ⚡</button>
+                <button type="button" class="bg-btn bg-pop" id="bg-lbl-blue" style="background:linear-gradient(135deg,#00b0ff,#2979ff);" onclick="setBg('bg-pop-blue')">أزرق كهربائي 💙</button>
+                <button type="button" class="bg-btn bg-pop" id="bg-lbl-purple" style="background:linear-gradient(135deg,#aa00ff,#ff007f);" onclick="setBg('bg-pop-purple')">بنفسجي فاقع 💜</button>
+            </div>
+            <button type="button" class="btn-gray" id="btn-close-bg" style="width:100%;" onclick="closeModal('bg-modal')">إغلاق</button>
+        </div>
+    </div>
+
+    <div id="security-modal" class="modal">
+        <div class="box">
+            <h3 id="sec-modal-title">🔐 الأمان</h3>
+            <p id="sec-modal-sub">إدارة كلمة السر والبصمة أو الدخول المباشر</p>
+
+            <div class="sec-block">
+                <div class="sec-block-title" id="sec-pin-block-title">🔑 تعديل كلمة السر</div>
+                <p id="sec-pin-hint" style="margin-bottom:8px;font-size:12.5px;">الافتراضية: 0000 (تُحفظ لهذا الجهاز فقط)</p>
+                <input type="password" id="new-pin" placeholder="كلمة السر الجديدة" maxlength="12" style="margin-bottom:8px;">
+                <div class="actions">
+                    <button type="button" class="btn-green" id="btn-save-pin" onclick="savePin()">حفظ ✅</button>
+                    <button type="button" class="btn-gray" id="btn-reset-pin" onclick="resetPin()">استعادة 0000</button>
+                    <button type="button" class="btn-nopin" id="btn-no-pin" onclick="enableNoPin()">بدون كلمة سر 🔓</button>
+                </div>
+            </div>
+
+            <div class="sec-block">
+                <div class="sec-block-title" id="sec-bio-block-title">👆 البصمة / المصادقة الحيوية</div>
+                <div id="bio-status" class="bio-status-txt">جاري فحص دعم البصمة...</div>
+                <div class="actions">
+                    <button type="button" id="bio-enable-btn" class="btn-bio-login" onclick="enableBiometric()">تفعيل البصمة</button>
+                    <button type="button" id="bio-disable-btn" class="btn-red" style="display:none;" onclick="disableBiometric()">إلغاء البصمة</button>
+                </div>
+            </div>
+
+            <button type="button" class="btn-gray" id="btn-close-sec" style="width:100%;" onclick="closeModal('security-modal')">إغلاق</button>
+            <p id="pin-msg" style="margin-top:10px;margin-bottom:0;font-weight:bold;"></p>
+            <div class="pin-credits">
+                <div id="credits-dev-sec">حقوق البرمجة محفوظة للمطور Raafat al jalili</div>
+                <div id="credits-phone-sec">+963983577948</div>
+                <div id="credits-email-sec">raftlayf@gmail.com</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirm-modal" class="modal">
+        <div class="box">
+            <h3 id="confirm-title" style="color:#d90429;">هل أنت متأكد؟ ⚠️</h3>
+            <p id="confirm-txt">هل أنت متأكد أنك تريد الحذف؟</p>
+            <div class="actions">
+                <button type="button" class="btn-red" id="btn-confirm-yes" onclick="doDelete()">نعم، احذف 🗑️</button>
+                <button type="button" class="btn-gray" id="btn-confirm-no" onclick="closeModal('confirm-modal')">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="calc-modal" class="modal">
+        <div class="calc-box">
+            <input type="text" id="calc-disp" readonly>
+            <div class="calc-keys">
+                <button type="button" onclick="cClear()" style="background:#ef476f;color:#fff;grid-column:span 2;">C</button>
+                <button type="button" onclick="cAdd('/')" style="background:#ffd166;">÷</button>
+                <button type="button" onclick="cAdd('*')" style="background:#ffd166;">×</button>
+                <button type="button" onclick="cAdd('7')">7</button><button type="button" onclick="cAdd('8')">8</button><button type="button" onclick="cAdd('9')">9</button>
+                <button type="button" onclick="cAdd('-')" style="background:#ffd166;">-</button>
+                <button type="button" onclick="cAdd('4')">4</button><button type="button" onclick="cAdd('5')">5</button><button type="button" onclick="cAdd('6')">6</button>
+                <button type="button" onclick="cAdd('+')" style="background:#ffd166;">+</button>
+                <button type="button" onclick="cAdd('1')">1</button><button type="button" onclick="cAdd('2')">2</button><button type="button" onclick="cAdd('3')">3</button>
+                <button type="button" onclick="cAdd('0')">0</button><button type="button" onclick="cAdd('.')">.</button>
+                <button type="button" onclick="cEq()" style="background:#06d6a0;color:#fff;grid-column:span 2;">=</button>
+            </div>
+            <button type="button" class="btn-gray" id="btn-close-calc" style="width:100%;margin-top:10px;" onclick="closeModal('calc-modal')">إغلاق ❌</button>
+        </div>
     </div>
 
     <script>
-        var lang = 'ar';
-        var texts = {
+        var _memStore = {};
+        function storeGet(k) {
+            try {
+                if (window.localStorage) return window.localStorage.getItem(k);
+            } catch (_) {}
+            return Object.prototype.hasOwnProperty.call(_memStore, k) ? _memStore[k] : null;
+        }
+        function storeSet(k, v) {
+            var val = String(v);
+            _memStore[k] = val;
+            try {
+                if (window.localStorage) window.localStorage.setItem(k, val);
+            } catch (_) {}
+        }
+        function storeRemove(k) {
+            delete _memStore[k];
+            try {
+                if (window.localStorage) window.localStorage.removeItem(k);
+            } catch (_) {}
+        }
+
+        var K_TASKS = 'notes_tasks_v1', K_SHOP = 'notes_shop_v1', K_PIN = 'notes_pin_v1', K_BG = 'notes_bg_v1', K_INV = 'notes_invoices_v1', K_BIO = 'notes_bio_v1', K_NOPIN = 'notes_no_pin_v1', K_LANG = 'notes_lang_v1', K_DARK = 'notes_main_dark_v1';
+
+        function safeLoadArray(key) {
+            try {
+                var parsed = JSON.parse(storeGet(key) || '[]');
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        var tasks = safeLoadArray(K_TASKS);
+        var shop = safeLoadArray(K_SHOP);
+        var invoices = safeLoadArray(K_INV);
+        var delTarget = null;
+        var openInvMap = {};
+        var lastStatusKey = null;
+        var isMainScreenVisible = false;
+        var mainDarkMode = storeGet(K_DARK) === '1';
+
+        var I18N = {
             ar: {
-                btn: '🌐 English',
-                title: 'الموقع قيد الصيانة والتطوير',
-                main: 'الموقع قيد الصيانة والتطوير',
-                soon: 'سيتم فتحه قريباً',
-                dev: 'من المطور Raafat al jalili',
-                dir: 'rtl'
+                langBtn: '🌐 English',
+                darkBtnOn: '🌙 داكن',
+                darkBtnOff: '☀️ عادي',
+                pageTitle: 'ملاحظاتي 📝',
+                appTitle: 'ملاحظاتي',
+                appTitleMain: 'ملاحظاتي 📝',
+                subLoginPin: 'أدخل كلمة السر (الافتراضية: 0000)',
+                subLoginNoPin: 'وضع بدون كلمة سر مفعّل — اضغط دخول للمتابعة',
+                pinPlaceholder: '0000',
+                loginBtn: 'دخول 🚀',
+                bioLoginBtn: 'دخول بالبصمة 👆',
+                wrongPin: 'كلمة السر خطأ! الافتراضية هي 0000',
+                bioFailed: 'فشل التحقق بالبصمة!',
+                devCredits: 'حقوق البرمجة محفوظة للمطور Raafat al jalili',
+                contactCredits: 'للتواصل: +963983577948 • raftlayf@gmail.com',
+                footerCredits: 'حقوق البرمجة محفوظة للمطور Raafat al jalili • للتواصل: +963983577948 • raftlayf@gmail.com',
+                btnBg: '🎨 خلفية',
+                btnSec: '🔐 الأمان',
+                btnCalc: '🧮 حاسبة',
+                btnOut: 'مغادرة 🚪',
+                secTasks: '📌 قائمة المهام',
+                btnClear: 'حذف الكل 🧹',
+                btnClearInv: 'حذف السجل 🧹',
+                taskPlaceholder: 'اكتب ملاحظة أو مهمة...',
+                btnAdd: 'إضافة ➕',
+                btnDel: 'حذف 🗑️',
+                secShop: '🛒 قائمة المشتريات',
+                btnSaveInv: 'حفظ فاتورة 💾',
+                btnShare: '📤 مشاركة',
+                btnShareImg: '📤 صورة',
+                itemNamePlaceholder: 'الغرض',
+                itemPricePlaceholder: 'السعر',
+                totalPrefix: 'المجموع:',
+                secInv: '🧾 سجل الفواتير المحفوظة',
+                emptyInv: 'لا توجد فواتير محفوظة بعد. اضغط "حفظ فاتورة 💾" لتوثيق القائمة الحالية.',
+                invWord: 'فاتورة #',
+                itemsCountSuffix: 'غرض',
+                showDetails: 'التفاصيل ▼',
+                hideDetails: 'إخفاء ▲',
+                emptyCanvasList: 'القائمة فارغة حالياً',
+                canvasShopTitle: 'ملاحظاتي — قائمة المشتريات 🛒',
+                canvasInvTitlePrefix: 'فاتورة #',
+                canvasInvTitleSuffix: ' — ملاحظاتي 🧾',
+                canvasDateLbl: 'التاريخ:',
+                canvasTimeLbl: 'الوقت:',
+                canvasFileShop: 'shopping-list.png',
+                canvasFileInvPrefix: 'invoice-',
+                bgTitle: '🎨 اختر شكل الخلفية',
+                bgSub: 'ينحفظ اختيارك على هذا الجهاز',
+                bgCalm: 'أزرق هادئ',
+                bgMint: 'أخضر نعناعي',
+                bgLav: 'بنفسجي خفيف',
+                bgSand: 'رملي دافئ',
+                bgDots: 'شكل نقاط ••',
+                bgGeoCircles: 'دوائر ⚪',
+                bgGeoSquares: 'مربعات 🟦',
+                bgGeoTriangles: 'مثلثات 🔺',
+                bgGeoMix: 'أشكال منوعة 🔷',
+                bgRed: 'أحمر فاقع 🔥',
+                bgOrange: 'برتقالي فاقع 🧡',
+                bgLime: 'ليموني فاقع ⚡',
+                bgBlue: 'أزرق كهربائي 💙',
+                bgPurple: 'بنفسجي فاقع 💜',
+                closeBtn: 'إغلاق',
+                closeCalcBtn: 'إغلاق ❌',
+                secTitle: '🔐 الأمان',
+                secSub: 'إدارة كلمة السر والبصمة أو الدخول المباشر',
+                secPinBlock: '🔑 تعديل كلمة السر',
+                secPinHint: 'الافتراضية: 0000 (تُحفظ لهذا الجهاز فقط)',
+                newPinPlaceholder: 'كلمة السر الجديدة',
+                savePinBtn: 'حفظ ✅',
+                resetPinBtn: 'استعادة 0000',
+                noPinBtn: 'بدون كلمة سر 🔓',
+                secBioBlock: '👆 البصمة / المصادقة الحيوية',
+                bioEnableBtn: 'تفعيل البصمة',
+                bioDisableBtn: 'إلغاء البصمة',
+                bioDisabledNoPin: 'البصمة معطّلة لأن وضع "بدون كلمة سر" مفعّل حالياً. احفظ كلمة سر لتفعيل البصمة.',
+                bioNotSupported: 'البصمة غير مدعومة في هذا المتصفح أو وضع التشغيل الحالي. يمكنك الاعتماد على كلمة السر.',
+                bioActive: 'البصمة مفعّلة لهذا الجهاز ✅',
+                bioReady: 'الجهاز يدعم البصمة. فعّلها لتسجيل الدخول السريع.',
+                confirmTitle: 'هل أنت متأكد؟ ⚠️',
+                confirmDelOneItem: 'هل أنت متأكد أنك تريد حذف هذا العنصر؟',
+                confirmDelOneInv: 'هل أنت متأكد أنك تريد حذف هذه الفاتورة من السجل؟',
+                confirmDelAllItems: 'هل أنت متأكد أنك تريد حذف جميع العناصر؟',
+                confirmDelAllInv: 'هل أنت متأكد أنك تريد حذف جميع الفواتير المحفوظة؟',
+                confirmYes: 'نعم، احذف 🗑️',
+                cancelBtn: 'إلغاء',
+                calcErr: 'خطأ',
+                msgNeedItems: 'أضف أغراضاً أولاً قبل حفظ الفاتورة!',
+                msgSavedInvPrefix: 'تم حفظ الفاتورة #',
+                msgSavedInvSuffix: ' في السجل ✅',
+                msgNeedPin: 'اكتب كلمة سر أولاً!',
+                msgPinSaved: 'تم حفظ كلمة السر وتفعيل الحماية لهذا الجهاز!',
+                msgPinReset: 'تمت الاستعادة إلى 0000',
+                msgNoPinOn: 'تم تفعيل وضع بدون كلمة سر وإلغاء كلمة السر والبصمة 🔓',
+                msgBioNeedPin: 'احفظ كلمة سر أولاً لإيقاف وضع بدون كلمة سر.',
+                msgBioNotSupp: 'البصمة غير مدعومة هنا.',
+                msgBioEnabled: 'تم تفعيل البصمة بنجاح ✅',
+                msgBioErr: 'تعذر تفعيل البصمة أو تم الإلغاء.',
+                msgBioDisabled: 'تم إلغاء تفعيل البصمة.',
+                locale: 'ar-SY'
             },
             en: {
-                btn: '🌐 العربية',
-                title: 'Site Under Maintenance & Development',
-                main: 'The site is under maintenance and development',
-                soon: 'It will open soon',
-                dev: 'By developer Raafat al jalili',
-                dir: 'ltr'
+                langBtn: '🌐 العربية',
+                darkBtnOn: '🌙 Dark',
+                darkBtnOff: '☀️ Light',
+                pageTitle: 'My Notes 📝',
+                appTitle: 'My Notes',
+                appTitleMain: 'My Notes 📝',
+                subLoginPin: 'Enter PIN (Default: 0000)',
+                subLoginNoPin: 'No-PIN mode active — tap Login to continue',
+                pinPlaceholder: '0000',
+                loginBtn: 'Login 🚀',
+                bioLoginBtn: 'Biometric Login 👆',
+                wrongPin: 'Incorrect PIN! Default is 0000',
+                bioFailed: 'Biometric verification failed!',
+                devCredits: 'Programming rights reserved for developer Raafat al jalili',
+                contactCredits: 'Contact: +963983577948 • raftlayf@gmail.com',
+                footerCredits: 'Programming rights reserved for developer Raafat al jalili • Contact: +963983577948 • raftlayf@gmail.com',
+                btnBg: '🎨 Theme',
+                btnSec: '🔐 Security',
+                btnCalc: '🧮 Calc',
+                btnOut: 'Logout 🚪',
+                secTasks: '📌 Tasks List',
+                btnClear: 'Clear All 🧹',
+                btnClearInv: 'Clear Log 🧹',
+                taskPlaceholder: 'Write a note or task...',
+                btnAdd: 'Add ➕',
+                btnDel: 'Delete 🗑️',
+                secShop: '🛒 Shopping List',
+                btnSaveInv: 'Save Invoice 💾',
+                btnShare: '📤 Share',
+                btnShareImg: '📤 Image',
+                itemNamePlaceholder: 'Item',
+                itemPricePlaceholder: 'Price',
+                totalPrefix: 'Total:',
+                secInv: '🧾 Saved Invoices Log',
+                emptyInv: 'No saved invoices yet. Tap "Save Invoice 💾" to archive the current list.',
+                invWord: 'Invoice #',
+                itemsCountSuffix: 'items',
+                showDetails: 'Details ▼',
+                hideDetails: 'Hide ▲',
+                emptyCanvasList: 'List is currently empty',
+                canvasShopTitle: 'My Notes — Shopping List 🛒',
+                canvasInvTitlePrefix: 'Invoice #',
+                canvasInvTitleSuffix: ' — My Notes 🧾',
+                canvasDateLbl: 'Date:',
+                canvasTimeLbl: 'Time:',
+                canvasFileShop: 'shopping-list.png',
+                canvasFileInvPrefix: 'invoice-',
+                bgTitle: '🎨 Choose Background',
+                bgSub: 'Saved on this device',
+                bgCalm: 'Calm Blue',
+                bgMint: 'Mint Green',
+                bgLav: 'Soft Lavender',
+                bgSand: 'Warm Sand',
+                bgDots: 'Dot Grid ••',
+                bgGeoCircles: 'Circles ⚪',
+                bgGeoSquares: 'Squares 🟦',
+                bgGeoTriangles: 'Triangles 🔺',
+                bgGeoMix: 'Mixed Shapes 🔷',
+                bgRed: 'Pop Red 🔥',
+                bgOrange: 'Pop Orange 🧡',
+                bgLime: 'Pop Lime ⚡',
+                bgBlue: 'Electric Blue 💙',
+                bgPurple: 'Pop Purple 💜',
+                closeBtn: 'Close',
+                closeCalcBtn: 'Close ❌',
+                secTitle: '🔐 Security',
+                secSub: 'Manage PIN, biometrics, or direct access',
+                secPinBlock: '🔑 Change PIN',
+                secPinHint: 'Default: 0000 (saved on this device only)',
+                newPinPlaceholder: 'New PIN',
+                savePinBtn: 'Save ✅',
+                resetPinBtn: 'Reset 0000',
+                noPinBtn: 'No PIN 🔓',
+                secBioBlock: '👆 Biometrics / Passkey',
+                bioEnableBtn: 'Enable Biometrics',
+                bioDisableBtn: 'Disable Biometrics',
+                bioDisabledNoPin: 'Biometrics are off while No-PIN mode is active. Save a PIN to enable biometrics.',
+                bioNotSupported: 'Biometrics are not supported in this browser or current mode. You can use your PIN.',
+                bioActive: 'Biometrics enabled on this device ✅',
+                bioReady: 'Device supports biometrics. Enable for quick login.',
+                confirmTitle: 'Are you sure? ⚠️',
+                confirmDelOneItem: 'Are you sure you want to delete this item?',
+                confirmDelOneInv: 'Are you sure you want to delete this invoice from the log?',
+                confirmDelAllItems: 'Are you sure you want to delete all items?',
+                confirmDelAllInv: 'Are you sure you want to delete all saved invoices?',
+                confirmYes: 'Yes, Delete 🗑️',
+                cancelBtn: 'Cancel',
+                calcErr: 'Error',
+                msgNeedItems: 'Add items first before saving an invoice!',
+                msgSavedInvPrefix: 'Saved Invoice #',
+                msgSavedInvSuffix: ' to log ✅',
+                msgNeedPin: 'Enter a PIN first!',
+                msgPinSaved: 'PIN saved and protection enabled on this device!',
+                msgPinReset: 'Reset to 0000',
+                msgNoPinOn: 'No-PIN mode enabled; PIN and biometrics cleared 🔓',
+                msgBioNeedPin: 'Save a PIN first to turn off No-PIN mode.',
+                msgBioNotSupp: 'Biometrics are not supported here.',
+                msgBioEnabled: 'Biometrics enabled successfully ✅',
+                msgBioErr: 'Could not enable biometrics or it was cancelled.',
+                msgBioDisabled: 'Biometrics disabled.',
+                locale: 'en-US'
             }
         };
 
-        function applyLang() {
-            var d = texts[lang];
-            document.documentElement.lang = lang;
-            document.documentElement.dir = d.dir;
-            document.getElementById('page-title').textContent = d.title;
-            document.getElementById('lang-btn').textContent = d.btn;
-            document.getElementById('main-msg').textContent = d.main;
-            document.getElementById('soon-msg').textContent = d.soon;
-            document.getElementById('dev-msg').textContent = d.dev;
+        var currentLang = (storeGet(K_LANG) === 'en') ? 'en' : 'ar';
+
+        function getLang() {
+            return currentLang === 'en' ? 'en' : 'ar';
+        }
+        function t(key) {
+            var lang = getLang();
+            return (I18N[lang] && I18N[lang][key]) || I18N.ar[key] || '';
+        }
+        function setText(id, val) {
+            var el = document.getElementById(id);
+            if (el) el.textContent = val;
+        }
+        function setPlaceholder(id, val) {
+            var el = document.getElementById(id);
+            if (el) el.placeholder = val;
+        }
+
+        function playAnim(el, cls, durationMs) {
+            if (!el) return;
+            el.classList.remove(cls);
+            void el.offsetWidth;
+            el.classList.add(cls);
+            clearTimeout(el['_t_' + cls]);
+            el['_t_' + cls] = setTimeout(function() {
+                el.classList.remove(cls);
+            }, durationMs || 420);
+        }
+
+        function applyMainDarkUI() {
+            var active = isMainScreenVisible && mainDarkMode;
+            if (active) {
+                document.body.classList.add('main-mono-dark');
+            } else {
+                document.body.classList.remove('main-mono-dark');
+            }
+            var btn = document.getElementById('btn-toggle-dark');
+            if (btn) {
+                btn.textContent = mainDarkMode ? t('darkBtnOff') : t('darkBtnOn');
+                if (mainDarkMode) {
+                    btn.classList.add('is-active');
+                } else {
+                    btn.classList.remove('is-active');
+                }
+            }
+        }
+
+        function toggleMainDarkMode() {
+            mainDarkMode = !mainDarkMode;
+            storeSet(K_DARK, mainDarkMode ? '1' : '0');
+            applyMainDarkUI();
+            playAnim(document.body, 'anim-theme-switch', 400);
+            playAnim(document.getElementById('main-container'), 'anim-theme-switch', 400);
+        }
+
+        function applyLangUI(withAnim) {
+            var lang = getLang();
+            var htmlEl = document.getElementById('html-root');
+            if (htmlEl) {
+                htmlEl.lang = lang;
+                htmlEl.dir = lang === 'en' ? 'ltr' : 'rtl';
+            }
+            setText('page-title', t('pageTitle'));
+            setText('lang-toggle-login-btn', t('langBtn'));
+            setText('lang-toggle-main-btn', t('langBtn'));
+            setText('app-title-login', t('appTitle'));
+            setText('app-title-main', t('appTitleMain'));
+            setPlaceholder('pin-in', t('pinPlaceholder'));
+            setText('login-btn', t('loginBtn'));
+            setText('bio-login-btn', t('bioLoginBtn'));
+            setText('credits-dev-login', t('devCredits'));
+            setText('credits-contact-login', t('contactCredits'));
+            setText('main-footer-txt', t('footerCredits'));
+            setText('credits-dev-sec', t('devCredits'));
+
+            setText('btn-open-bg', t('btnBg'));
+            setText('btn-open-sec', t('btnSec'));
+            setText('btn-open-calc', t('btnCalc'));
+            setText('btn-logout', t('btnOut'));
+
+            setText('sec-tasks-title', t('secTasks'));
+            setText('btn-clear-tasks', t('btnClear'));
+            setPlaceholder('task-in', t('taskPlaceholder'));
+            setText('btn-add-task', t('btnAdd'));
+
+            setText('sec-shop-title', t('secShop'));
+            setText('btn-save-inv', t('btnSaveInv'));
+            setText('btn-share-shop', t('btnShare'));
+            setText('btn-clear-shop', t('btnClear'));
+            setPlaceholder('item-name', t('itemNamePlaceholder'));
+            setPlaceholder('item-price', t('itemPricePlaceholder'));
+            setText('btn-add-item', t('btnAdd'));
+
+            var sumValEl = document.getElementById('total-val');
+            var sumVal = sumValEl ? sumValEl.textContent : '0';
+            var totalBox = document.getElementById('shop-total-box');
+            if (totalBox) totalBox.innerHTML = t('totalPrefix') + ' <span id="total-val">' + sumVal + '</span> S.P 💵';
+
+            setText('sec-inv-title', t('secInv'));
+            setText('btn-clear-inv', t('btnClearInv'));
+
+            setText('bg-modal-title', t('bgTitle'));
+            setText('bg-modal-sub', t('bgSub'));
+            setText('bg-lbl-calm', t('bgCalm'));
+            setText('bg-lbl-mint', t('bgMint'));
+            setText('bg-lbl-lav', t('bgLav'));
+            setText('bg-lbl-sand', t('bgSand'));
+            setText('bg-lbl-dots', t('bgDots'));
+            setText('bg-lbl-geo-circles', t('bgGeoCircles'));
+            setText('bg-lbl-geo-squares', t('bgGeoSquares'));
+            setText('bg-lbl-geo-triangles', t('bgGeoTriangles'));
+            setText('bg-lbl-geo-mix', t('bgGeoMix'));
+            setText('bg-lbl-red', t('bgRed'));
+            setText('bg-lbl-orange', t('bgOrange'));
+            setText('bg-lbl-lime', t('bgLime'));
+            setText('bg-lbl-blue', t('bgBlue'));
+            setText('bg-lbl-purple', t('bgPurple'));
+            setText('btn-close-bg', t('closeBtn'));
+
+            setText('sec-modal-title', t('secTitle'));
+            setText('sec-modal-sub', t('secSub'));
+            setText('sec-pin-block-title', t('secPinBlock'));
+            setText('sec-pin-hint', t('secPinHint'));
+            setPlaceholder('new-pin', t('newPinPlaceholder'));
+            setText('btn-save-pin', t('savePinBtn'));
+            setText('btn-reset-pin', t('resetPinBtn'));
+            setText('btn-no-pin', t('noPinBtn'));
+            setText('sec-bio-block-title', t('secBioBlock'));
+            setText('bio-enable-btn', t('bioEnableBtn'));
+            setText('bio-disable-btn', t('bioDisableBtn'));
+            setText('btn-close-sec', t('closeBtn'));
+
+            setText('confirm-title', t('confirmTitle'));
+            setText('btn-confirm-yes', t('confirmYes'));
+            setText('btn-confirm-no', t('cancelBtn'));
+            setText('btn-close-calc', t('closeCalcBtn'));
+
+            applyMainDarkUI();
+            applyLoginModeUI();
+            if (lastStatusKey) {
+                setShopStatus(t(lastStatusKey.key), lastStatusKey.color, lastStatusKey.num);
+            }
+            if (delTarget) {
+                refreshConfirmText();
+            }
+            render();
+            if (withAnim) {
+                playAnim(document.body, 'anim-lang-switch', 360);
+            }
         }
 
         function toggleLang() {
-            lang = (lang === 'ar') ? 'en' : 'ar';
-            applyLang();
+            currentLang = (getLang() === 'ar') ? 'en' : 'ar';
+            storeSet(K_LANG, currentLang);
+            applyLangUI(true);
         }
+
+        function norm(s) {
+            return String(s || '')
+                .replace(/[٠-٩]/g, function(c) { return String(c.charCodeAt(0) - 1632); })
+                .replace(/[۰-۹]/g, function(c) { return String(c.charCodeAt(0) - 1776); })
+                .trim();
+        }
+        function isNoPinEnabled() {
+            return storeGet(K_NOPIN) === '1';
+        }
+        function getPin() {
+            var stored = norm(storeGet(K_PIN) || '');
+            return stored || '0000';
+        }
+        function openModal(id) {
+            var m = document.getElementById(id);
+            if (m) m.style.display = 'flex';
+        }
+        function closeModal(id) {
+            var m = document.getElementById(id);
+            if (m) m.style.display = 'none';
+        }
+        function setBg(cls) {
+            var keepDark = document.body.classList.contains('main-mono-dark');
+            var keepLangAnim = document.body.classList.contains('anim-lang-switch');
+            var keepThemeAnim = document.body.classList.contains('anim-theme-switch');
+            document.body.className = cls || '';
+            if (keepDark) document.body.classList.add('main-mono-dark');
+            if (keepLangAnim) document.body.classList.add('anim-lang-switch');
+            if (keepThemeAnim) document.body.classList.add('anim-theme-switch');
+            storeSet(K_BG, cls || '');
+            playAnim(document.body, 'anim-theme-switch', 420);
+            playAnim(document.getElementById('main-container'), 'anim-theme-switch', 420);
+        }
+
+        function applyLoginModeUI() {
+            var pinInput = document.getElementById('pin-in');
+            var sub = document.getElementById('login-subtitle');
+            var err = document.getElementById('pin-err');
+            if (err) err.style.display = 'none';
+            if (isNoPinEnabled()) {
+                if (pinInput) pinInput.style.display = 'none';
+                if (sub) sub.textContent = t('subLoginNoPin');
+            } else {
+                if (pinInput) pinInput.style.display = 'block';
+                if (sub) sub.textContent = t('subLoginPin');
+            }
+            refreshBioUI();
+        }
+
+        function enableNoPin() {
+            storeSet(K_NOPIN, '1');
+            storeRemove(K_BIO);
+            applyLoginModeUI();
+            var m = document.getElementById('pin-msg');
+            if (m) {
+                m.style.color = '#d97706';
+                m.textContent = t('msgNoPinOn');
+            }
+        }
+
+        function isWebAuthnAvailable() {
+            return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create && navigator.credentials.get);
+        }
+        function getBioCred() {
+            try { return JSON.parse(storeGet(K_BIO) || 'null'); } catch (_) { return null; }
+        }
+        function b64ToBuf(b64) {
+            var bin = atob(b64);
+            var arr = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            return arr.buffer;
+        }
+        function bufToB64(buf) {
+            var arr = new Uint8Array(buf);
+            var bin = '';
+            for (var i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+            return btoa(bin);
+        }
+
+        function refreshBioUI() {
+            var loginBioBtn = document.getElementById('bio-login-btn');
+            var statusEl = document.getElementById('bio-status');
+            var enableBtn = document.getElementById('bio-enable-btn');
+            var disableBtn = document.getElementById('bio-disable-btn');
+            var saved = getBioCred();
+            var supported = isWebAuthnAvailable();
+            var noPin = isNoPinEnabled();
+
+            if (loginBioBtn) {
+                loginBioBtn.style.display = (!noPin && supported && saved && saved.id) ? 'inline-block' : 'none';
+            }
+            if (!statusEl || !enableBtn || !disableBtn) return;
+
+            if (noPin) {
+                statusEl.textContent = t('bioDisabledNoPin');
+                enableBtn.style.display = 'none';
+                disableBtn.style.display = 'none';
+                return;
+            }
+
+            if (!supported) {
+                statusEl.textContent = t('bioNotSupported');
+                enableBtn.style.display = 'none';
+                disableBtn.style.display = 'none';
+                return;
+            }
+
+            if (saved && saved.id) {
+                statusEl.textContent = t('bioActive');
+                enableBtn.style.display = 'none';
+                disableBtn.style.display = 'inline-block';
+            } else {
+                statusEl.textContent = t('bioReady');
+                enableBtn.style.display = 'inline-block';
+                disableBtn.style.display = 'none';
+            }
+        }
+
+        function openSecurityModal() {
+            var m = document.getElementById('pin-msg');
+            if (m) m.textContent = '';
+            refreshBioUI();
+            openModal('security-modal');
+        }
+
+        function enableBiometric() {
+            var m = document.getElementById('pin-msg');
+            if (isNoPinEnabled()) {
+                m.style.color = '#d90429';
+                m.textContent = t('msgBioNeedPin');
+                return;
+            }
+            if (!isWebAuthnAvailable()) {
+                m.style.color = '#d90429';
+                m.textContent = t('msgBioNotSupp');
+                return;
+            }
+            var challenge = new Uint8Array(32);
+            crypto.getRandomValues(challenge);
+            var userId = new Uint8Array(16);
+            crypto.getRandomValues(userId);
+            var rpId = (location.hostname && location.hostname !== 'localhost') ? location.hostname : undefined;
+            var rpObj = rpId ? { name: 'ملاحظاتي', id: rpId } : { name: 'ملاحظاتي' };
+
+            navigator.credentials.create({
+                publicKey: {
+                    challenge: challenge,
+                    rp: rpObj,
+                    user: {
+                        id: userId,
+                        name: 'user@mulahazati',
+                        displayName: 'مستخدم ملاحظاتي'
+                    },
+                    pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }],
+                    authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+                    timeout: 60000
+                }
+            }).then(function(cred) {
+                if (!cred || !cred.rawId) throw new Error('no cred');
+                storeSet(K_BIO, JSON.stringify({ id: bufToB64(cred.rawId) }));
+                refreshBioUI();
+                m.style.color = '#2a9d8f';
+                m.textContent = t('msgBioEnabled');
+            }).catch(function() {
+                m.style.color = '#d90429';
+                m.textContent = t('msgBioErr');
+            });
+        }
+
+        function disableBiometric() {
+            storeRemove(K_BIO);
+            refreshBioUI();
+            var m = document.getElementById('pin-msg');
+            m.style.color = '#2563eb';
+            m.textContent = t('msgBioDisabled');
+        }
+
+        function loginWithBiometric() {
+            if (isNoPinEnabled()) return;
+            var saved = getBioCred();
+            var errEl = document.getElementById('pin-err');
+            if (!isWebAuthnAvailable() || !saved || !saved.id) return;
+
+            var challenge = new Uint8Array(32);
+            crypto.getRandomValues(challenge);
+            var rpId = (location.hostname && location.hostname !== 'localhost') ? location.hostname : undefined;
+
+            var opts = {
+                challenge: challenge,
+                allowCredentials: [{ id: b64ToBuf(saved.id), type: 'public-key' }],
+                userVerification: 'required',
+                timeout: 60000
+            };
+            if (rpId) opts.rpId = rpId;
+
+            navigator.credentials.get({ publicKey: opts }).then(function(assertion) {
+                if (!assertion) throw new Error('auth failed');
+                enterMainScreen();
+            }).catch(function() {
+                if (errEl) {
+                    errEl.textContent = t('bioFailed');
+                    errEl.style.display = 'block';
+                }
+            });
+        }
+
+        function setShopStatus(msg, color, num) {
+            var el = document.getElementById('shop-status');
+            if (!el) return;
+            el.style.color = color || '#15803d';
+            el.textContent = msg || '';
+            if (msg) {
+                clearTimeout(setShopStatus._t);
+                setShopStatus._t = setTimeout(function() { el.textContent = ''; lastStatusKey = null; }, 3000);
+            }
+        }
+        function triggerShopStatusKey(key, color, num) {
+            lastStatusKey = { key: key, color: color, num: num };
+            var txt = key === 'msgSavedInvPrefix'
+                ? (t('msgSavedInvPrefix') + num + t('msgSavedInvSuffix'))
+                : t(key);
+            setShopStatus(txt, color, num);
+        }
+
+        function enterMainScreen() {
+            var errEl = document.getElementById('pin-err');
+            var loginScr = document.getElementById('login-screen');
+            var mainScr = document.getElementById('main-screen');
+            if (errEl) errEl.style.display = 'none';
+            if (loginScr) loginScr.style.display = 'none';
+            if (mainScr) {
+                mainScr.style.display = 'block';
+                playAnim(mainScr, 'anim-screen-enter', 400);
+            }
+            isMainScreenVisible = true;
+            applyMainDarkUI();
+            render();
+        }
+
+        function login() {
+            if (isNoPinEnabled()) {
+                enterMainScreen();
+                return;
+            }
+            var pinEl = document.getElementById('pin-in');
+            var errEl = document.getElementById('pin-err');
+            var entered = norm(pinEl ? pinEl.value : '');
+            var expected = getPin();
+
+            if (entered === expected) {
+                if (pinEl) pinEl.value = '';
+                enterMainScreen();
+            } else {
+                if (errEl) {
+                    errEl.textContent = t('wrongPin');
+                    errEl.style.display = 'block';
+                    playAnim(errEl, 'anim-theme-switch', 320);
+                }
+            }
+        }
+        function logout() {
+            var pinEl = document.getElementById('pin-in');
+            var errEl = document.getElementById('pin-err');
+            var mainScr = document.getElementById('main-screen');
+            var loginScr = document.getElementById('login-screen');
+            if (pinEl) pinEl.value = '';
+            if (errEl) errEl.style.display = 'none';
+            if (mainScr) mainScr.style.display = 'none';
+            if (loginScr) {
+                loginScr.style.display = 'block';
+                playAnim(loginScr, 'anim-screen-enter', 380);
+            }
+            isMainScreenVisible = false;
+            applyMainDarkUI();
+            applyLoginModeUI();
+        }
+        function savePin() {
+            var p = norm(document.getElementById('new-pin').value);
+            var m = document.getElementById('pin-msg');
+            if (!p) { m.style.color = '#d90429'; m.textContent = t('msgNeedPin'); return; }
+            storeSet(K_PIN, p);
+            storeRemove(K_NOPIN);
+            document.getElementById('new-pin').value = '';
+            applyLoginModeUI();
+            m.style.color = '#2a9d8f'; m.textContent = t('msgPinSaved');
+        }
+        function resetPin() {
+            storeRemove(K_PIN);
+            storeRemove(K_NOPIN);
+            applyLoginModeUI();
+            var m = document.getElementById('pin-msg');
+            m.style.color = '#2563eb'; m.textContent = t('msgPinReset');
+        }
+        function addTask() {
+            var el = document.getElementById('task-in'), v = el.value.trim();
+            if (!v) return;
+            tasks.push(v); storeSet(K_TASKS, JSON.stringify(tasks));
+            el.value = ''; render();
+        }
+        function addItem() {
+            var nEl = document.getElementById('item-name'), pEl = document.getElementById('item-price');
+            var n = nEl.value.trim(), pr = parseFloat(norm(pEl.value));
+            if (!n) return;
+            shop.push({ name: n, price: isNaN(pr) ? 0 : pr });
+            storeSet(K_SHOP, JSON.stringify(shop));
+            nEl.value = ''; pEl.value = ''; render();
+        }
+        function saveCurrentInvoice() {
+            if (!shop.length) {
+                triggerShopStatusKey('msgNeedItems', '#d90429');
+                return;
+            }
+            var now = new Date();
+            var loc = t('locale');
+            var total = shop.reduce(function(acc, x) { return acc + (Number(x.price) || 0); }, 0);
+            var invNumber = invoices.length + 1;
+            var invoice = {
+                id: 'inv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                num: invNumber,
+                date: now.toLocaleDateString(loc),
+                time: now.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }),
+                items: shop.map(function(x) { return { name: x.name, price: Number(x.price) || 0 }; }),
+                total: total
+            };
+            invoices.unshift(invoice);
+            storeSet(K_INV, JSON.stringify(invoices));
+            openInvMap[invoice.id] = false;
+            renderInvoices();
+            triggerShopStatusKey('msgSavedInvPrefix', '#15803d', invNumber);
+        }
+        function toggleInvoiceDetails(id) {
+            openInvMap[id] = !openInvMap[id];
+            renderInvoices();
+        }
+        function refreshConfirmText() {
+            if (!delTarget) return;
+            var txtEl = document.getElementById('confirm-txt');
+            if (delTarget.mode === 'one') {
+                txtEl.textContent = delTarget.kind === 'invoices' ? t('confirmDelOneInv') : t('confirmDelOneItem');
+            } else {
+                txtEl.textContent = delTarget.kind === 'invoices' ? t('confirmDelAllInv') : t('confirmDelAllItems');
+            }
+        }
+        function askOne(kind, idx) {
+            delTarget = { mode: 'one', kind: kind, idx: idx };
+            refreshConfirmText();
+            openModal('confirm-modal');
+        }
+        function askClear(kind) {
+            delTarget = { mode: 'all', kind: kind };
+            refreshConfirmText();
+            openModal('confirm-modal');
+        }
+        function doDelete() {
+            if (!delTarget) return;
+            if (delTarget.mode === 'one') {
+                if (delTarget.kind === 'tasks') { tasks.splice(delTarget.idx, 1); storeSet(K_TASKS, JSON.stringify(tasks)); }
+                else if (delTarget.kind === 'invoices') {
+                    var removed = invoices.splice(delTarget.idx, 1)[0];
+                    if (removed) delete openInvMap[removed.id];
+                    storeSet(K_INV, JSON.stringify(invoices));
+                }
+                else { shop.splice(delTarget.idx, 1); storeSet(K_SHOP, JSON.stringify(shop)); }
+            } else {
+                if (delTarget.kind === 'tasks') { tasks = []; storeSet(K_TASKS, '[]'); }
+                else if (delTarget.kind === 'invoices') {
+                    invoices = [];
+                    openInvMap = {};
+                    storeSet(K_INV, '[]');
+                }
+                else { shop = []; storeSet(K_SHOP, '[]'); }
+            }
+            delTarget = null; closeModal('confirm-modal'); render();
+        }
+        function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+        function renderInvoices() {
+            var wrap = document.getElementById('invoices-list');
+            if (!wrap) return;
+            if (!invoices.length) {
+                wrap.innerHTML = '<div class="empty-note">' + esc(t('emptyInv')) + '</div>';
+                return;
+            }
+            wrap.innerHTML = '';
+            invoices.forEach(function(inv, idx) {
+                var isOpen = !!openInvMap[inv.id];
+                var detailsHtml = inv.items.map(function(it, i) {
+                    return '<div><span>' + (i + 1) + '. ' + esc(it.name) + '</span><strong>' + Number(it.price).toLocaleString() + ' S.P</strong></div>';
+                }).join('');
+                wrap.innerHTML +=
+                    '<div class="inv-card">' +
+                        '<div class="inv-head">' +
+                            '<span class="inv-title">🧾 ' + esc(t('invWord')) + inv.num + ' (' + inv.items.length + ' ' + esc(t('itemsCountSuffix')) + ')</span>' +
+                            '<span class="inv-meta">' + esc(inv.date) + ' • ' + esc(inv.time) + '</span>' +
+                        '</div>' +
+                        '<div class="inv-total">' + esc(t('totalPrefix')) + ' ' + Number(inv.total).toLocaleString() + ' S.P</div>' +
+                        '<div class="inv-btns">' +
+                            '<button type="button" class="btn-view" onclick="toggleInvoiceDetails(\'' + inv.id + '\')">' + esc(isOpen ? t('hideDetails') : t('showDetails')) + '</button>' +
+                            '<button type="button" class="btn-share" onclick="shareInvoiceAsImage(' + idx + ')">' + esc(t('btnShareImg')) + '</button>' +
+                            '<button type="button" class="btn-del" onclick="askOne(\'invoices\',' + idx + ')">' + esc(t('btnDel')) + '</button>' +
+                        '</div>' +
+                        '<div class="inv-details" style="display:' + (isOpen ? 'block' : 'none') + ';">' + detailsHtml + '</div>' +
+                    '</div>';
+            });
+        }
+        function render() {
+            var delLbl = esc(t('btnDel'));
+            var tUl = document.getElementById('task-ul');
+            if (tUl) {
+                tUl.innerHTML = '';
+                tasks.forEach(function(tItem, i) {
+                    tUl.innerHTML += '<li><span>📌 ' + esc(tItem) + '</span><button type="button" class="btn-del" onclick="askOne(\'tasks\',' + i + ')">' + delLbl + '</button></li>';
+                });
+            }
+            var sUl = document.getElementById('shop-ul'), sum = 0;
+            if (sUl) {
+                sUl.innerHTML = '';
+                shop.forEach(function(x, i) {
+                    sum += Number(x.price) || 0;
+                    sUl.innerHTML += '<li><span>🛍️ ' + esc(x.name) + ' - <strong>' + Number(x.price).toLocaleString() + ' S.P</strong></span><button type="button" class="btn-del" onclick="askOne(\'shop\',' + i + ')">' + delLbl + '</button></li>';
+                });
+            }
+            var totValEl = document.getElementById('total-val');
+            if (totValEl) totValEl.textContent = sum.toLocaleString();
+            renderInvoices();
+        }
+
+        function renderReceiptCanvas(titleText, subtitleText, listItems, totalAmount, fileName) {
+            var isEn = getLang() === 'en';
+            var width = 720;
+            var rowHeight = 58;
+            var count = listItems.length;
+            var bodyRowsHeight = count > 0 ? (count * rowHeight) : 70;
+            var hasSub = !!subtitleText;
+            var height = (hasSub ? 280 : 250) + bodyRowsHeight;
+
+            var canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            var ctx = canvas.getContext('2d');
+
+            var grad = ctx.createLinearGradient(0, 0, width, height);
+            grad.addColorStop(0, '#e0eafc');
+            grad.addColorStop(1, '#cfdef3');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(32, 32, width - 64, height - 64, 28);
+            ctx.fill();
+
+            if (isEn) {
+                ctx.direction = 'ltr';
+                ctx.textAlign = 'left';
+            } else {
+                ctx.direction = 'rtl';
+                ctx.textAlign = 'right';
+            }
+
+            var mainX = isEn ? 64 : (width - 64);
+            var rowX = isEn ? 82 : (width - 82);
+            var priceX = isEn ? (width - 82) : 82;
+
+            ctx.fillStyle = '#1e3a8a';
+            ctx.font = 'bold 30px Tahoma, Arial, sans-serif';
+            ctx.fillText(titleText, mainX, 86);
+
+            var lineY = 112;
+            if (hasSub) {
+                ctx.fillStyle = '#64748b';
+                ctx.font = '18px Tahoma, Arial, sans-serif';
+                ctx.fillText(subtitleText, mainX, 118);
+                lineY = 138;
+            }
+
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([8, 8]);
+            ctx.beginPath();
+            ctx.moveTo(64, lineY);
+            ctx.lineTo(width - 64, lineY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            var y = lineY + 44;
+            var sum = 0;
+            if (count === 0) {
+                ctx.fillStyle = '#64748b';
+                ctx.font = '22px Tahoma, Arial, sans-serif';
+                ctx.fillText(t('emptyCanvasList'), mainX, y);
+                y += 56;
+            } else {
+                for (var i = 0; i < count; i++) {
+                    var item = listItems[i];
+                    var pr = Number(item.price) || 0;
+                    sum += pr;
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.beginPath();
+                    ctx.roundRect(64, y - 34, width - 128, 46, 12);
+                    ctx.fill();
+
+                    ctx.textAlign = isEn ? 'left' : 'right';
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = 'bold 21px Tahoma, Arial, sans-serif';
+                    ctx.fillText((i + 1) + '. ' + item.name, rowX, y - 4);
+
+                    ctx.textAlign = isEn ? 'right' : 'left';
+                    ctx.fillStyle = '#0284c7';
+                    ctx.fillText(pr.toLocaleString() + ' S.P', priceX, y - 4);
+                    ctx.textAlign = isEn ? 'left' : 'right';
+
+                    y += rowHeight;
+                }
+            }
+
+            var finalSum = typeof totalAmount === 'number' ? totalAmount : sum;
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.roundRect(64, y - 24, width - 128, 54, 14);
+            ctx.fill();
+
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 24px Tahoma, Arial, sans-serif';
+            ctx.fillText(t('totalPrefix') + ' ' + finalSum.toLocaleString() + ' S.P', rowX, y + 11);
+
+            ctx.fillStyle = '#6b7280';
+            ctx.font = '15px Tahoma, Arial, sans-serif';
+            ctx.fillText('Raafat al jalili • +963983577948 • raftlayf@gmail.com', mainX, height - 48);
+
+            canvas.toBlob(function(blob) {
+                if (!blob) return;
+                var file = new File([blob], fileName || t('canvasFileShop'), { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    navigator.share({
+                        files: [file],
+                        title: titleText
+                    }).catch(function() {});
+                } else {
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = fileName || t('canvasFileShop');
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+                }
+            }, 'image/png');
+        }
+
+        function shareShoppingAsImage() {
+            var sum = shop.reduce(function(acc, x) { return acc + (Number(x.price) || 0); }, 0);
+            renderReceiptCanvas(t('canvasShopTitle'), '', shop, sum, t('canvasFileShop'));
+        }
+
+        function shareInvoiceAsImage(idx) {
+            var inv = invoices[idx];
+            if (!inv) return;
+            renderReceiptCanvas(
+                t('canvasInvTitlePrefix') + inv.num + t('canvasInvTitleSuffix'),
+                t('canvasDateLbl') + ' ' + inv.date + ' • ' + t('canvasTimeLbl') + ' ' + inv.time,
+                inv.items,
+                inv.total,
+                t('canvasFileInvPrefix') + inv.num + '.png'
+            );
+        }
+
+        function cAdd(ch) { document.getElementById('calc-disp').value += ch; }
+        function cClear() { document.getElementById('calc-disp').value = ''; }
+        function cEq() {
+            var d = document.getElementById('calc-disp'), e = norm(d.value);
+            if (!e || !/^[0-9+\-*/.() ]+$/.test(e)) { d.value = t('calcErr'); return; }
+            try { var r = new Function('return (' + e + ')')(); d.value = isFinite(r) ? r : t('calcErr'); } catch (_) { d.value = t('calcErr'); }
+        }
+
+        setBg(storeGet(K_BG) || '');
+        applyLangUI(false);
     </script>
 </body>
 </html>
